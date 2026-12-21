@@ -4,6 +4,19 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --color-ivory: #f6f1e7;
+    --color-tomato: #c7352b;
+    --color-burgundy: #7a1f1f;
+    --color-charcoal: #23201e;
+    --font-display: 'Anton', Impact, sans-serif;
+    --font-sans: 'Work Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@layer components {
+    .btn { @apply inline-block rounded-full bg-tomato px-5 py-2.5 font-semibold text-white transition hover:bg-burgundy; }
+    .field { @apply mt-1 block w-full rounded-lg border border-charcoal/30 bg-white px-3 py-2.5; }
+    .heading { @apply font-display text-5xl uppercase sm:text-7xl; }
+    .toast { @apply fixed bottom-5 right-5 z-10 rounded-lg bg-charcoal px-5 py-3 text-white; animation: hilang .5s 4s forwards; }
+}
+@keyframes hilang { to { opacity: 0; visibility: hidden; } }
