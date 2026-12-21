@@ -9,7 +9,8 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
+                bunny('Anton', { weights: [400] }),
+                bunny('Work Sans', {
                     weights: [400, 500, 600],
                 }),
             ],
