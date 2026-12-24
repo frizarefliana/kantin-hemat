@@ -1,12 +1,13 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TokoController;
 use App\Http\Controllers\MakananController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman utama dan toko
-Route::get('/', [TokoController::class, 'index']);
+// Beranda dan toko
+Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/toko', [TokoController::class, 'index'])->name('toko.index');
 Route::get('/toko/{toko}', [TokoController::class, 'show'])->whereNumber('toko')->name('toko.show');
 

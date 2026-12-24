@@ -1,0 +1,27 @@
+<footer data-tone="light" class="lekuk relative mt-28 bg-pink">
+    <div class="grid gap-14 px-5 pb-10 pt-28 sm:px-16 lg:grid-cols-[1fr_1.1fr]">
+        <div class="max-w-md">
+            @guest
+                <h2 class="judul">Punya kios di kantin?</h2>
+                <p class="mt-6">Daftarkan toko, pasang makanan yang masih tersedia hari ini, dan terima pesanan dari mahasiswa.</p>
+                <a href="{{ route('register', ['peran' => 'penjual']) }}" class="btn mt-8">Daftar sebagai penjual</a>
+            @else
+                <h2 class="judul">Lapar lagi?</h2>
+                <p class="mt-6">Stok berubah sepanjang hari. Lihat apa saja yang masih bisa dipesan sekarang.</p>
+                <a href="{{ route('makanan.index') }}" class="btn mt-8">Lihat makanan</a>
+            @endguest
+        </div>
+
+        <div class="flex flex-col justify-end">
+            <nav class="mb-6 flex flex-wrap gap-x-8 gap-y-2" aria-label="Tautan bawah">
+                <a href="{{ route('home') }}" class="hover:underline">Beranda</a>
+                <a href="{{ route('makanan.index') }}" class="hover:underline">Makanan</a>
+                <a href="{{ route('toko.index') }}" class="hover:underline">Toko</a>
+                <a href="{{ route('home') }}#cara-pesan" class="hover:underline">Cara pesan</a>
+            </nav>
+            <p class="font-script text-[17vw] leading-none sm:text-[15vw] tracking-normal lg:text-[8.6vw]" aria-hidden="true">KantinHemat.</p>
+        </div>
+    </div>
+
+    <p class="bg-rose px-5 py-2.5 text-base sm:px-16">&copy; {{ now()->year }} KantinHemat. Proyek mahasiswa, dibuat untuk tugas kuliah.</p>
+</footer>
