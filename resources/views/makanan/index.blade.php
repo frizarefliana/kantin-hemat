@@ -6,7 +6,7 @@
 <section class="px-5 pt-36 sm:px-10">
     <div class="mx-auto max-w-xl text-center">
         <h1 class="judul">Makanan hari ini</h1>
-        <p class="mt-6">Pesan di sini, lalu ambil di kios sebelum batas jamnya.</p>
+        <p class="mt-6">Makanan layak konsumsi yang belum terjual hari ini, dengan harga diskon. Pesan di sini, lalu ambil di tempat.</p>
     </div>
 
     <form method="get" action="{{ route('makanan.index') }}" class="mx-auto mt-12 grid max-w-4xl items-end gap-6 sm:grid-cols-[1fr_14rem_auto]">

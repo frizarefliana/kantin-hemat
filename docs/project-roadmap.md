@@ -22,11 +22,11 @@ git status                      # harus bersih, commit dulu bila ada perubahan
 git checkout main
 git pull origin main
 git fetch ../kantinhemat-branch-baru.bundle "refs/heads/feature/*:refs/heads/feature/*"
-git branch                      # tujuh branch baru muncul
-git push origin feature/perbaikan-dasar feature/modul-frontend feature/modul-pesanan feature/kategori-dan-api feature/dokumentasi feature/pembayaran feature/mitra-toko
+git branch                      # delapan branch baru muncul
+git push origin feature/perbaikan-dasar feature/modul-frontend feature/modul-pesanan feature/kategori-dan-api feature/dokumentasi feature/pembayaran feature/mitra-toko feature/harga-diskon
 ```
 
-`main` tidak berubah oleh langkah ini. Bila bundle sebelumnya sudah pernah diambil, perintah yang sama hanya menambah dua branch baru.
+`main` tidak berubah oleh langkah ini. Bila bundle sebelumnya sudah pernah diambil, perintah yang sama hanya menambah branch yang belum ada.
 
 ## Langkah 2: tiap anggota menguji modulnya
 
@@ -53,6 +53,7 @@ Branch tersusun bertumpuk, jadi branch nomor 3 sudah berisi nomor 1 dan 2. Kerja
 | 5 | `feature/dokumentasi` | Semua sudah membaca |
 | 6 | `feature/pembayaran` | Asmara sudah mencoba tunai dan QRIS |
 | 7 | `feature/mitra-toko` | Friza sudah menambah satu toko percobaan |
+| 8 | `feature/harga-diskon` | Rara sudah memeriksa tampilan harga |
 
 Gunakan **Create a merge commit**, bukan Squash, karena branch-nya bertumpuk. Bila ada anggota yang menambah commit di branch bawah, branch di atasnya perlu `git merge origin/main` setelah penggabungan.
 
@@ -80,7 +81,7 @@ Gunakan **Create a merge commit**, bukan Squash, karena branch-nya bertumpuk. Bi
 
 | Pengujian | Hasil |
 |---|---|
-| `php artisan test` | 38 lulus, 242 assertion (SQLite) |
+| `php artisan test` | 39 lulus, 247 assertion (SQLite) |
 | Migration dan seeder | Berhasil di SQLite dan MariaDB 10.11 |
 | 20 pembeli bersamaan untuk 5 porsi | Tepat 5 pesanan, stok 0, di kedua database |
 | Form yang sama dikirim 8 kali bersamaan | 1 pesanan |

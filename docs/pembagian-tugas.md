@@ -1,6 +1,6 @@
 # Pembagian Tugas
 
-Kode lengkap sudah tersedia dalam 7 branch bertumpuk, satu untuk tiap modul. Kode itu ditulis dengan bantuan AI dan commit-nya tercatat atas nama Claude. Tiap anggota tetap perlu menguji, memahami, dan menyesuaikan modulnya, karena merekalah yang akan mempresentasikannya. Periksa juga aturan dosen tentang penggunaan AI.
+Kode lengkap sudah tersedia dalam 8 branch bertumpuk, satu untuk tiap modul. Kode itu ditulis dengan bantuan AI dan commit-nya tercatat atas nama Claude. Tiap anggota tetap perlu menguji, memahami, dan menyesuaikan modulnya, karena merekalah yang akan mempresentasikannya. Periksa juga aturan dosen tentang penggunaan AI.
 
 ## Ringkasan
 
@@ -13,6 +13,7 @@ Kode lengkap sudah tersedia dalam 7 branch bertumpuk, satu untuk tiap modul. Kod
 | 5 | `feature/dokumentasi` | Friza | README dan dokumen | Rara |
 | 6 | `feature/pembayaran` | Asmara | Tunai, QRIS, dan pencatatan pembayaran | Friza |
 | 7 | `feature/mitra-toko` | Friza | CRUD mitra toko untuk admin, 4 toko contoh | Asmara |
+| 8 | `feature/harga-diskon` | Rara | Label harga diskon dan teks tujuan KantinHemat | Elsa |
 
 ## 1. Friza Refliana Muflih: koordinator, toko, autentikasi, API
 

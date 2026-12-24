@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Pesan makanan kantin kampus dengan harga hemat, lalu ambil sebelum batas jamnya.">
+    <meta name="description" content="Beli makanan layak konsumsi yang belum terjual dari kantin dan warung sekitar kampus dengan harga diskon, lalu ambil di tempat.">
     <meta name="theme-color" content="#110983">
 
     <title>@yield('title') | KantinHemat</title>
@@ -18,7 +18,7 @@
     <header class="absolute inset-x-0 top-0 z-40 flex items-start justify-between px-5 pt-4 sm:px-16 sm:pt-5">
         <a href="{{ route('home') }}" class="block leading-tight">
             <span class="judul-kecil">KantinHemat.</span>
-            <span class="hidden text-base sm:block">Makanan kantin, harga hemat</span>
+            <span class="hidden text-base sm:block">Makanan layak, harga diskon</span>
         </a>
 
         <button type="button" data-buka="menu" aria-label="Buka menu"

@@ -1,6 +1,6 @@
 # KantinHemat
 
-Website pemesanan makanan kantin. Mahasiswa melihat makanan yang masih tersedia, memesan, lalu mengambil dan membayar di kios. Penjual mengelola toko, makanan, dan pesanan masuk.
+Kantin, warung, dan UMKM di sekitar kampus sering punya makanan layak konsumsi yang tidak terjual di akhir hari. KantinHemat mempertemukan mereka dengan mahasiswa yang mencari makanan murah: makanan itu dijual dengan harga diskon, dipesan lewat web, lalu diambil dan dibayar di tempat. Penjual mengelola toko, makanan, dan pesanan masuk.
 
 Dibuat dengan Laravel 13, Blade, Tailwind CSS 4, dan SQLite.
 

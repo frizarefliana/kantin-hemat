@@ -29,8 +29,8 @@
         class="absolute -right-24 bottom-6 w-48 drop-shadow-[14px_14px_0_rgb(0_0_40/.45)] sm:w-64 lg:bottom-10 lg:w-72 xl:-right-14 xl:w-88">
 
     <div class="relative mx-auto max-w-xl pb-32 pt-44 text-center sm:pb-40 sm:pt-56 lg:py-0">
-        <h2 class="judul">Masih enak,<br>lebih hemat</h2>
-        <p class="mt-10">KantinHemat mempertemukan mahasiswa dengan makanan kantin yang masih tersedia hari ini. Harganya dipotong, stoknya terlihat, dan makanannya diambil langsung di kios sebelum batas jamnya.</p>
+        <h2 class="judul">Masih layak,<br>lebih hemat</h2>
+        <p class="mt-10">Di akhir hari, kantin dan warung sekitar kampus sering masih punya makanan layak konsumsi yang belum terjual. Daripada terbuang, makanan itu dijual di sini dengan harga diskon. Mahasiswa makan lebih murah, penjual tetap mendapat pemasukan, dan makanannya diambil langsung di tempat.</p>
         <a href="#cara-pesan" class="mt-10 inline-block tracking-[.14em] hover:underline">Cara pesan &gt;</a>
     </div>
 </section>
@@ -40,7 +40,7 @@
     <section data-tone="light" class="panel lekuk bg-pink px-5 pb-28 pt-28 sm:px-12">
         <div class="mx-auto max-w-3xl text-center">
             <h2 class="judul">Paling hemat hari ini</h2>
-            <p class="mt-7">Potongan harga terbesar yang stoknya masih ada.</p>
+            <p class="mt-7">Makanan yang belum terjual hari ini, dengan potongan harga terbesar.</p>
         </div>
 
         <div class="mx-auto mt-16 grid max-w-6xl grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-12">
@@ -88,7 +88,7 @@
     <h2 class="judul text-center">Cara pesan</h2>
     <ol class="mx-auto mt-14 grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-4">
         @foreach ([
-            ['Pilih makanan', 'Cari di katalog, lalu cek harga, sisa stok, dan batas jam pengambilan.'],
+            ['Pilih makanan', 'Cari di katalog, lalu cek harga diskon, sisa stok, dan batas jam pengambilan.'],
             ['Tentukan jumlah', 'Total harga dihitung otomatis. Periksa lagi sebelum mengirim pesanan.'],
             ['Tunggu disiapkan', 'Penjual mengubah status menjadi siap diambil saat makananmu sudah ada.'],
             ['Ambil di kios', 'Datang sebelum batas jam, lalu bayar di kios dengan tunai atau QRIS.'],

@@ -17,7 +17,7 @@
                 <div>
                     <h2 class="text-xl font-bold">{{ $makanan->nama_makanan }}</h2>
                     <p>{{ $makanan->kategori->nama_kategori }}, ambil sebelum {{ str_replace(':', '.', substr($makanan->batas_jam_ambil, 0, 5)) }}</p>
-                    <p>@rupiah($makanan->harga_diskon) <s class="text-base">@rupiah($makanan->harga_asli)</s>, {{ $makanan->stok > 0 ? 'stok '.$makanan->stok : 'stok habis' }}</p>
+                    <p><s class="text-base text-black">@rupiah($makanan->harga_asli)</s> <strong class="text-diskon">@rupiah($makanan->harga_diskon)</strong>, {{ $makanan->stok > 0 ? 'stok '.$makanan->stok : 'stok habis' }}</p>
                 </div>
                 <div class="flex items-center gap-6">
                     <a href="{{ route('makanan.edit', $makanan) }}" class="btn-garis">Ubah</a>

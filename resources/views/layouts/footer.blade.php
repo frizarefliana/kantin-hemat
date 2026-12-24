@@ -2,8 +2,8 @@
     <div class="grid gap-14 px-5 pb-10 pt-28 sm:px-16 lg:grid-cols-[1fr_1.1fr]">
         <div class="max-w-md">
             @guest
-                <h2 class="judul">Punya kios di kantin?</h2>
-                <p class="mt-6">Daftarkan toko, pasang makanan yang masih tersedia hari ini, dan terima pesanan dari mahasiswa.</p>
+                <h2 class="judul">Masih ada makanan tersisa?</h2>
+                <p class="mt-6">Daftarkan kantin, warung, atau usaha makananmu. Jual makanan yang belum habis dengan harga diskon sebelum terbuang.</p>
                 <a href="{{ route('register', ['peran' => 'penjual']) }}" class="btn mt-8">Daftar sebagai penjual</a>
             @else
                 <h2 class="judul">Lapar lagi?</h2>

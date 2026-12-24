@@ -35,12 +35,7 @@
             <p>{{ $makanan->kategori->nama_kategori }}</p>
             <h1 class="judul mt-3">{{ $makanan->nama_makanan }}</h1>
 
-            <p class="mt-8 flex flex-wrap items-baseline gap-x-5">
-                <span class="harga text-5xl">@rupiah($makanan->harga_diskon)</span>
-                @if ($makanan->harga_asli > $makanan->harga_diskon)
-                    <s class="text-xl"><span class="sr-only">Harga asli </span>@rupiah($makanan->harga_asli)</s>
-                @endif
-            </p>
+            <p class="mt-8"><x-harga :makanan="$makanan" besar /></p>
             @if ($makanan->harga_asli > $makanan->harga_diskon)
                 <p class="mt-2">Hemat @rupiah($makanan->harga_asli - $makanan->harga_diskon) per porsi</p>
             @endif

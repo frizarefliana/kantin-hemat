@@ -21,14 +21,9 @@
         <p class="mt-1 text-base opacity-85">{{ $makanan->toko->nama_toko }}</p>
     @endif
 
-    <p class="mt-2 flex flex-wrap items-baseline justify-center gap-x-3">
-        <span class="harga">@rupiah($makanan->harga_diskon)</span>
-        @if ($makanan->harga_asli > $makanan->harga_diskon)
-            <s class="text-base opacity-75"><span class="sr-only">Harga asli </span>@rupiah($makanan->harga_asli)</s>
-        @endif
-    </p>
+    <p class="mt-3"><x-harga :makanan="$makanan" /></p>
 
-    <p class="mt-1 text-base">
+    <p class="mt-2 text-base">
         @if ($makanan->stok > 0)
             <span class="inline-block">Sisa {{ $makanan->stok }},</span>
             <span class="inline-block">ambil sebelum {{ str_replace(':', '.', substr($makanan->batas_jam_ambil, 0, 5)) }}</span>
