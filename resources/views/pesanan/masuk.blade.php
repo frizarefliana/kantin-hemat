@@ -10,7 +10,7 @@
             <a href="{{ route('pesanan-masuk.index', ['status' => $s->value]) }}" @class(['hover:underline', 'font-bold underline' => $status === $s])>{{ $s->label() }} ({{ $jumlah[$s->value] ?? 0 }})</a>
         @endforeach
     </nav>
-    <x-galat nama="status" />
+    <x-galat nama="status" /><x-galat nama="uang_diterima" /><x-galat nama="metode_bayar" />
 
     <ul class="divide-y divide-navy/30">
         @forelse ($pesanans as $pesanan)

@@ -27,6 +27,16 @@
             </label>
         </div>
 
+        <div class="flex flex-wrap items-end gap-6 sm:col-span-2">
+            @if ($toko?->qris)
+                <img src="{{ asset('storage/'.$toko->qris) }}" alt="QRIS saat ini" class="w-40">
+            @endif
+            <label class="block grow">{{ $toko?->qris ? 'Ganti QRIS' : 'QRIS toko' }} (gambar dari bank atau aplikasi pembayaranmu, maksimal 2 MB)
+                <input class="field" type="file" name="qris" accept=".jpg,.jpeg,.png,.webp">
+                <x-galat nama="qris" />
+            </label>
+        </div>
+
         <div class="sm:col-span-2"><button class="btn">{{ $toko ? 'Simpan perubahan' : 'Daftarkan toko' }}</button></div>
     </form>
 

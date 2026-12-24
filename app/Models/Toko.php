@@ -15,6 +15,7 @@ class Toko extends Model
         'kontak',
         'jam_buka',
         'foto',
+        'qris',
     ];
 
     public function getFotoUrlAttribute(): ?string

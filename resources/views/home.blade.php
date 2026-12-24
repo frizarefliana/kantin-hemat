@@ -91,7 +91,7 @@
             ['Pilih makanan', 'Cari di katalog, lalu cek harga, sisa stok, dan batas jam pengambilan.'],
             ['Tentukan jumlah', 'Total harga dihitung otomatis. Periksa lagi sebelum mengirim pesanan.'],
             ['Tunggu disiapkan', 'Penjual mengubah status menjadi siap diambil saat makananmu sudah ada.'],
-            ['Ambil di kios', 'Datang sebelum batas jam, bayar di kios, dan pesanan selesai.'],
+            ['Ambil di kios', 'Datang sebelum batas jam, lalu bayar di kios dengan tunai atau QRIS.'],
         ] as $i => [$judul, $isi])
             <li>
                 <span class="judul-kecil text-5xl" aria-hidden="true">{{ $i + 1 }}</span>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\MetodeBayar;
 use App\Enums\StatusPesanan;
 use App\Models\Pesanan;
 use App\Services\LayananPesanan;
@@ -40,7 +41,7 @@ class PesananMasukController extends Controller
     public function show(Request $request, Pesanan $pesanan)
     {
         $this->cekPemilik($request, $pesanan);
-        $pesanan->load(['makanan', 'user']);
+        $pesanan->load(['makanan.toko', 'user']);
 
         return view('pesanan.masuk-show', compact('pesanan'));
     }
@@ -49,8 +50,18 @@ class PesananMasukController extends Controller
     {
         $this->cekPemilik($request, $pesanan);
 
-        $data = $request->validate(['status' => ['required', Rule::enum(StatusPesanan::class)]]);
-        $pesanan = $layanan->ubahStatus($pesanan, StatusPesanan::from($data['status']), 'penjual');
+        $data = $request->validate([
+            'status' => ['required', Rule::enum(StatusPesanan::class)],
+            'metode_bayar' => ['required_if:status,selesai', Rule::enum(MetodeBayar::class)],
+            'uang_diterima' => 'nullable|required_if:metode_bayar,tunai|numeric|min:0|max:999999999',
+        ]);
+        $pesanan = $layanan->ubahStatus(
+            $pesanan,
+            StatusPesanan::from($data['status']),
+            'penjual',
+            MetodeBayar::tryFrom($data['metode_bayar'] ?? ''),
+            isset($data['uang_diterima']) ? (float) $data['uang_diterima'] : null,
+        );
 
         return back()->with('ok', "Pesanan {$pesanan->nomor}: {$pesanan->status->label()}.");
     }

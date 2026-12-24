@@ -23,6 +23,16 @@
             <x-galat nama="jumlah" />
             <x-galat nama="token" />
 
+            <fieldset class="mt-7">
+                <legend>Bayar di kios dengan</legend>
+                <div class="mt-2 flex gap-8">
+                    @foreach (App\Enums\MetodeBayar::cases() as $metode)
+                        <label class="flex items-center gap-3"><input type="radio" name="metode_bayar" value="{{ $metode->value }}" class="size-5 accent-navy" @checked(old('metode_bayar', 'tunai') === $metode->value)> {{ $metode->label() }}</label>
+                    @endforeach
+                </div>
+                <x-galat nama="metode_bayar" />
+            </fieldset>
+
             <p class="mt-7 flex items-baseline justify-between border-t border-navy pt-5">Total
                 <span class="harga text-4xl" data-total>@rupiah($makanan->harga_diskon)</span>
             </p>

@@ -42,7 +42,12 @@ class DasborController extends Controller
             'toko' => $toko,
             'menunggu' => $pesanan()->where('status', StatusPesanan::Menunggu)->count(),
             'siap' => $pesanan()->where('status', StatusPesanan::SiapDiambil)->count(),
-            'pendapatan' => $pesanan()->where('status', StatusPesanan::Selesai)->whereDate('waktu_ambil', today())->sum('total_harga'),
+            'penjualan' => $pesanan()->where('status', StatusPesanan::Selesai)
+                ->whereDate('dibayar_pada', today())
+                ->toBase()
+                ->selectRaw('metode_bayar, sum(total_harga) as total')
+                ->groupBy('metode_bayar')
+                ->pluck('total', 'metode_bayar'),
             'terbaru' => $pesanan()->aktif()->with(['makanan', 'user'])->oldest('id')->take(5)->get(),
             'menipis' => $toko->makanans()->where('stok', '<=', 3)->orderBy('stok')->get(),
         ]);

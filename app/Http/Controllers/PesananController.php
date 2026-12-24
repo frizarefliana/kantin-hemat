@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\MetodeBayar;
 use App\Enums\StatusPesanan;
 use App\Models\Makanan;
 use App\Models\Pesanan;
 use App\Services\LayananPesanan;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 // Pesanan dari sisi mahasiswa
 class PesananController extends Controller
@@ -42,9 +44,10 @@ class PesananController extends Controller
         $data = $request->validate([
             'jumlah' => 'required|integer|min:1|max:100',
             'token' => 'required|uuid',
+            'metode_bayar' => ['required', Rule::enum(MetodeBayar::class)],
         ]);
 
-        $pesanan = $layanan->buat($request->user(), $makanan->id, (int) $data['jumlah'], $data['token']);
+        $pesanan = $layanan->buat($request->user(), $makanan->id, (int) $data['jumlah'], $data['token'], MetodeBayar::from($data['metode_bayar']));
 
         return redirect()->route('pesanan.show', $pesanan)->with('ok', 'Pesanan terkirim ke penjual.');
     }
