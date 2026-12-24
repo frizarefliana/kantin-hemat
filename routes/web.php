@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DasborController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\PesananMasukController;
 use App\Http\Controllers\TokoController;
@@ -54,6 +55,9 @@ Route::middleware(['auth', 'role:penjual'])->group(function () {
     Route::get('/toko-saya', [TokoController::class, 'mine'])->name('toko.saya');
     Route::post('/toko-saya', [TokoController::class, 'save']);
     Route::delete('/toko-saya', [TokoController::class, 'destroy']);
+
+    // Kelola kategori
+    Route::resource('kategori', KategoriController::class)->only(['index', 'store', 'update', 'destroy']);
 
     // Kelola makanan
     Route::get('/makanan-saya', [MakananController::class, 'mine'])->name('makanan.saya');

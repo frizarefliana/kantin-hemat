@@ -12,7 +12,7 @@
 
     @if (auth()->user()?->role === 'penjual' && auth()->user()->toko)
         <nav class="mt-8 flex gap-7 overflow-x-auto px-5 pb-1 sm:px-16" aria-label="Kelola">
-            @foreach (['dasbor' => 'Dasbor', 'pesanan-masuk.index' => 'Pesanan masuk', 'makanan.saya' => 'Makanan saya', 'toko.saya' => 'Toko saya'] as $rute => $label)
+            @foreach (['dasbor' => 'Dasbor', 'pesanan-masuk.index' => 'Pesanan masuk', 'makanan.saya' => 'Makanan saya', 'kategori.index' => 'Kategori', 'toko.saya' => 'Toko saya'] as $rute => $label)
                 <a href="{{ route($rute) }}" @class(['whitespace-nowrap underline-offset-4 hover:underline', 'underline decoration-2' => request()->routeIs($rute)])>{{ $label }}</a>
             @endforeach
         </nav>
