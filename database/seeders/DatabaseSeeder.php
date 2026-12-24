@@ -10,16 +10,19 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
+    // Aman dijalankan berulang kali.
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call(KategoriSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'test@example.com'],
+            ['name' => 'Test User', 'password' => 'password', 'role' => 'mahasiswa'],
+        );
+
+        // Akun contoh memakai kata sandi umum, jadi tidak boleh ada di server sungguhan.
+        if (! app()->isProduction()) {
+            $this->call(DemoSeeder::class);
+        }
     }
 }

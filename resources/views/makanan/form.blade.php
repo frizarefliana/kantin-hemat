@@ -127,7 +127,7 @@
             <p class="mb-2">Foto saat ini:</p>
 
             <img
-                src="{{ asset('storage/'.$makanan->foto) }}"
+                src="{{ $makanan->foto_url }}"
                 alt="{{ $makanan->nama_makanan }}"
                 class="w-48 aspect-4/3 object-cover rounded-2xl"
             >
