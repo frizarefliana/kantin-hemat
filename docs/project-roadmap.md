@@ -6,7 +6,7 @@
 |---|---|
 | 1. Audit | Selesai |
 | 2. Pembagian tugas | Selesai, menunggu persetujuan kelompok |
-| 3. Foto | 16 foto dan hero dipakai, 4 foto ditahan |
+| 3. Foto | Selesai: 16 foto makanan dan hero |
 | 4. Frontend | Kode selesai, menunggu pemeriksaan Rara |
 | 5. Backend | Kode selesai, menunggu pemeriksaan pemilik modul |
 | 6. Integrasi | **Berikutnya** |
@@ -22,11 +22,11 @@ git status                      # harus bersih, commit dulu bila ada perubahan
 git checkout main
 git pull origin main
 git fetch ../kantinhemat-branch-baru.bundle "refs/heads/feature/*:refs/heads/feature/*"
-git branch                      # lima branch baru muncul
-git push origin feature/perbaikan-dasar feature/modul-frontend feature/modul-pesanan feature/kategori-dan-api feature/dokumentasi
+git branch                      # tujuh branch baru muncul
+git push origin feature/perbaikan-dasar feature/modul-frontend feature/modul-pesanan feature/kategori-dan-api feature/dokumentasi feature/pembayaran feature/mitra-toko
 ```
 
-`main` tidak berubah oleh langkah ini.
+`main` tidak berubah oleh langkah ini. Bila bundle sebelumnya sudah pernah diambil, perintah yang sama hanya menambah dua branch baru.
 
 ## Langkah 2: tiap anggota menguji modulnya
 
@@ -35,8 +35,7 @@ git fetch origin
 git checkout feature/modul-pesanan     # ganti dengan branch masing-masing
 composer install
 npm install
-php artisan migrate
-php artisan db:seed
+php artisan migrate:fresh --seed     # menghapus data lokal di laptop, lalu mengisi data contoh
 npm run build
 php artisan serve
 ```
@@ -52,6 +51,8 @@ Branch tersusun bertumpuk, jadi branch nomor 3 sudah berisi nomor 1 dan 2. Kerja
 | 3 | `feature/modul-pesanan` | Asmara sudah mencoba alur lengkap |
 | 4 | `feature/kategori-dan-api` | Elsa dan Friza sudah mencoba |
 | 5 | `feature/dokumentasi` | Semua sudah membaca |
+| 6 | `feature/pembayaran` | Asmara sudah mencoba tunai dan QRIS |
+| 7 | `feature/mitra-toko` | Friza sudah menambah satu toko percobaan |
 
 Gunakan **Create a merge commit**, bukan Squash, karena branch-nya bertumpuk. Bila ada anggota yang menambah commit di branch bawah, branch di atasnya perlu `git merge origin/main` setelah penggabungan.
 
@@ -59,7 +60,9 @@ Gunakan **Create a merge commit**, bukan Squash, karena branch-nya bertumpuk. Bi
 
 - [ ] Register, login, logout untuk kedua peran
 - [ ] Mahasiswa membuka `/dasbor` dan penjual membuka `/akun`: harus ditolak (403)
-- [ ] Pesan, siap diambil, selesai
+- [ ] Pesan, siap diambil, terima pembayaran tunai, selesai
+- [ ] Ulangi dengan QRIS
+- [ ] Admin menambah mitra, lalu penjual barunya masuk
 - [ ] Pesan lalu batalkan, periksa stok
 - [ ] Pesan melebihi stok
 - [ ] Upload foto yang terlalu besar dan file bukan gambar
@@ -69,7 +72,7 @@ Gunakan **Create a merge commit**, bukan Squash, karena branch-nya bertumpuk. Bi
 ## Langkah 5: persiapan presentasi
 
 1. Pasang proyek dari nol di laptop presentasi mengikuti README.
-2. Isi data toko dan foto final.
+2. Isi data toko final. Bila ada toko yang punya QRIS resmi, unggah gambarnya.
 3. Jalankan `npm run build` saat ada internet.
 4. Latihan alur: mahasiswa memesan, penjual menyiapkan, mahasiswa mengambil.
 
@@ -77,12 +80,13 @@ Gunakan **Create a merge commit**, bukan Squash, karena branch-nya bertumpuk. Bi
 
 | Pengujian | Hasil |
 |---|---|
-| `php artisan test` | 30 lulus, 188 assertion (SQLite) |
+| `php artisan test` | 38 lulus, 242 assertion (SQLite) |
 | Migration dan seeder | Berhasil di SQLite dan MariaDB 10.11 |
 | 20 pembeli bersamaan untuk 5 porsi | Tepat 5 pesanan, stok 0, di kedua database |
 | Form yang sama dikirim 8 kali bersamaan | 1 pesanan |
 | Pembatalan yang sama dikirim 8 kali bersamaan | Stok kembali 1 kali |
 | Alur browser: masuk, pesan, siap, selesai, upload, hapus | Berhasil |
+| Alur pembayaran tunai dan QRIS di browser | Berhasil, kembalian benar |
 | Lebar 1440, 768, 390, 360 px, semua halaman utama | Tidak ada horizontal overflow |
 | Lebar 1366 px | Halaman publik diperiksa |
 
@@ -90,6 +94,7 @@ Catatan: `TokoTest` memakai alamat tetap `/toko/1`, sehingga test itu gagal bila
 
 ## Yang belum ada
 
+- Konfirmasi QRIS otomatis. Penjual memeriksa uang masuk di aplikasi pembayarannya sendiri.
 - Lupa kata sandi dan verifikasi email.
 - Notifikasi. Status baru terlihat setelah halaman dimuat ulang.
 - Penjual belum bisa melihat laporan penjualan selain total hari ini.

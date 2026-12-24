@@ -35,6 +35,9 @@ class AuthController extends Controller {
         if ($user->role === 'penjual') {
             return redirect()->route($user->toko ? 'dasbor' : 'toko.saya')->with('ok', $message);
         }
+        if ($user->role === 'admin') {
+            return redirect()->route('mitra.index')->with('ok', $message);
+        }
         // Mahasiswa kembali ke halaman yang tadi ingin dibuka, misalnya form pesanan.
         return redirect()->intended(route('makanan.index'))->with('ok', $message);
     }

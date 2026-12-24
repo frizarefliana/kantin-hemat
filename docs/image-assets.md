@@ -16,19 +16,19 @@ Nama makanan adalah perkiraan dari tampilan foto. Mohon dikoreksi bila keliru. F
 
 | No | Nama (perkiraan) | File sumber | Hal. PDF | Resolusi asli | Rasio | Kondisi | Usulan penggunaan | Catatan | Metode, resolusi hasil, dan status |
 |---|---|---|---|---|---|---|---|---|---|
-| 01 | Chicken katsu saus | `img-000.jpg` | 1 | 1200 x 630 | 1.90:1 | Baik | Katalog | Ada tulisan akun @dapur_illy | AI x4plus, 4800 x 2520. **Ditahan**, belum dipasang |
+| 01 | Chicken katsu saus | `img-000.jpg` | 1 | 1200 x 630 | 1.90:1 | Baik | Katalog | Ada tulisan akun @dapur_illy | AI x4plus, 4800 x 2520. Tidak dipakai |
 | 02 | Bakso kuah | `img-001.jpg` | 1 | 1000 x 641 | 1.56:1 | Cukup | Katalog | - | AI x4plus, 4000 x 2564. Dipakai |
 | 03 | Dorayaki | `img-002.jpg` | 2 | 640 x 640 | 1.00:1 | Kurang tajam, ada bintik kompresi | Katalog | - | AI x4plus, 2560 x 2560. Dipakai |
 | 04 | Dimsum siomay | `img-003.jpg` | 3 | 735 x 490 | 1.50:1 | Cukup | Katalog | - | AI x4plus, 2940 x 1960. Dipakai |
-| 05 | Jamur crispy | `img-004.jpg` | 3 | 751 x 532 | 1.41:1 | Kurang tajam | Katalog atau galeri | Ada tulisan terpotong di tepi atas | AI x4plus, 3004 x 2128. **Ditahan**, belum dipasang |
+| 05 | Jamur crispy | `img-004.jpg` | 3 | 751 x 532 | 1.41:1 | Kurang tajam | Katalog atau galeri | Ada tulisan terpotong di tepi atas | AI x4plus, 3004 x 2128. Tidak dipakai |
 | 06 | Mie ayam | `img-005.jpg` | 4 | 700 x 465 | 1.51:1 | Cukup | Katalog | - | AI x4plus, 2800 x 1860. Dipakai |
 | 07 | Nasi ayam bakar | `img-006.jpg` | 5 | 760 x 760 | 1.00:1 | Baik | Katalog | - | AI x4plus, 3040 x 3040. Dipakai |
-| 08 | Nasi ayam sambal matah | `img-007.jpg` | 6 | 1253 x 836 | 1.50:1 | Baik | Galeri | **Watermark "Magnific" berulang di seluruh foto** | AI x4plus, 5012 x 3344. **Ditahan**, belum dipasang |
+| 08 | Nasi ayam sambal matah | `img-007.jpg` | 6 | 1253 x 836 | 1.50:1 | Baik | Galeri | **Watermark "Magnific" berulang di seluruh foto** | AI x4plus, 5012 x 3344. Tidak dipakai |
 | 09 | Nasi ayam kremes | `img-008.jpg` | 6 | 800 x 500 | 1.60:1 | Baik | Katalog | - | AI 70%, foto asli 30%, 3200 x 2000. Dipakai |
 | 10 | Nasi ayam serundeng | `img-009.jpg` | 7 | 500 x 500 | 1.00:1 | Resolusi rendah | Katalog | - | AI 60%, foto asli 40%, 2000 x 2000. Dipakai |
 | 11 | Nasi ayam saus telur asin | `img-010.jpg` | 8 | 760 x 760 | 1.00:1 | Baik | Katalog | - | AI x4plus, 3040 x 3040. Dipakai |
 | 12 | Nasi bakar | `img-011.jpg` | 9 | 1200 x 800 | 1.50:1 | Baik | Katalog | - | AI x4plus, 4800 x 3200. Dipakai |
-| 13 | Onigiri kemasan | `img-012.jpg` | 10 | 840 x 840 | 1.00:1 | Cukup | Katalog | Kemasan merek REWE (Jerman) | AI x4plus, 3360 x 3360. **Ditahan**, belum dipasang |
+| 13 | Onigiri kemasan | `img-012.jpg` | 10 | 840 x 840 | 1.00:1 | Cukup | Katalog | Kemasan merek REWE (Jerman) | AI x4plus, 3360 x 3360. Tidak dipakai |
 | 14 | Tempe orek cabai | `img-013.jpg` | 11 | 630 x 380 | 1.66:1 | Resolusi rendah | Katalog | - | AI x4plus, 2520 x 1520. Dipakai |
 | 15 | Pisang cokelat keju | `img-014.jpg` | 11 | 1000 x 573 | 1.75:1 | Baik | Katalog atau galeri | - | AI x4plus, 4000 x 2292. Dipakai |
 | 16 | Rice bowl sambal matah | `img-015.jpg` | 12 | 440 x 440 | 1.00:1 | Resolusi terendah, kurang tajam | Katalog | - | AI x4plus, 1760 x 1760. Dipakai |
@@ -111,8 +111,8 @@ Sumber: `foto-makanan-4k_1.webp`, dipilih pemilik proyek. Tidak ada file asli ya
 | Status | Jumlah |
 |---|---|
 | AI upscaling dan dipakai di website | 16 foto makanan dan 1 hero |
-| AI upscaling tetapi ditahan | 4 (01, 05, 08, 13) |
+| Tidak dipakai | 4 (01, 05, 08, 13), tanpa pengganti |
 | Hanya diperbaiki tanpa AI | 0 |
 | Belum diproses | 0 |
 
-Empat foto yang ditahan memuat watermark, tulisan, atau merek pihak lain. File-nya tidak dimasukkan ke repository karena repository ini publik.
+Kelompok memutuskan empat foto ini tidak dipakai. Semuanya memuat watermark, tulisan, atau merek pihak lain. File-nya tidak dimasukkan ke repository karena repository ini publik.

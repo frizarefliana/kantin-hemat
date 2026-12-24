@@ -1,6 +1,6 @@
 # Pembagian Tugas
 
-Kode lengkap sudah tersedia dalam 5 branch bertumpuk, satu untuk tiap modul. Kode itu ditulis dengan bantuan AI dan commit-nya tercatat atas nama Claude. Tiap anggota tetap perlu menguji, memahami, dan menyesuaikan modulnya, karena merekalah yang akan mempresentasikannya. Periksa juga aturan dosen tentang penggunaan AI.
+Kode lengkap sudah tersedia dalam 7 branch bertumpuk, satu untuk tiap modul. Kode itu ditulis dengan bantuan AI dan commit-nya tercatat atas nama Claude. Tiap anggota tetap perlu menguji, memahami, dan menyesuaikan modulnya, karena merekalah yang akan mempresentasikannya. Periksa juga aturan dosen tentang penggunaan AI.
 
 ## Ringkasan
 
@@ -11,18 +11,21 @@ Kode lengkap sudah tersedia dalam 5 branch bertumpuk, satu untuk tiap modul. Kod
 | 3 | `feature/modul-pesanan` | Asmara | Pesanan, stok, dashboard | Elsa |
 | 4 | `feature/kategori-dan-api` | Elsa (kategori), Friza (API) | CRUD kategori dan API | Asmara |
 | 5 | `feature/dokumentasi` | Friza | README dan dokumen | Rara |
+| 6 | `feature/pembayaran` | Asmara | Tunai, QRIS, dan pencatatan pembayaran | Friza |
+| 7 | `feature/mitra-toko` | Friza | CRUD mitra toko untuk admin, 4 toko contoh | Asmara |
 
 ## 1. Friza Refliana Muflih: koordinator, toko, autentikasi, API
 
-**File:** `AuthController`, `TokoController`, `Api/KatalogController`, `MakananResource`, `Toko.php`, `User.php`, `Role.php`, `routes/`, `DemoSeeder`, `lang/id/`
+**File:** `AuthController`, `TokoController`, `MitraController`, `mitra/`, `Api/KatalogController`, `MakananResource`, `Toko.php`, `User.php`, `Role.php`, `routes/`, `DemoSeeder`, `lang/id/`
 
 - [ ] Ambil kode dari bundle dan push branch 1
 - [ ] Buka Pull Request sesuai urutan dan gabungkan satu per satu
 - [ ] Ganti nama toko, alamat, dan kontak contoh di `DemoSeeder`
 - [ ] Coba keempat endpoint API di browser atau Postman
-- [ ] Tentukan database yang dipakai saat presentasi
+- [ ] Coba tambah, ubah, nonaktifkan, dan aktifkan mitra toko lewat akun admin
+- [ ] Tambahkan mitra toko asli bila sudah ada
 
-**Perlu bisa menjelaskan:** pembatasan akses menurut peran, soft delete toko, dan bentuk jawaban API.
+**Perlu bisa menjelaskan:** CRUD toko, perbedaan peran admin dan penjual, pembatasan akses menurut peran, soft delete toko, dan bentuk jawaban API.
 
 ## 2. Elsa Yulianti: makanan dan kategori
 
@@ -41,30 +44,33 @@ Kode lengkap sudah tersedia dalam 5 branch bertumpuk, satu untuk tiap modul. Kod
 
 - [ ] Bandingkan homepage dengan referensi Wix dan catat yang ingin diubah
 - [ ] Coba di HP sungguhan, bukan hanya di laptop
-- [ ] Periksa keempat foto yang ditahan bersama kelompok (lihat `image-assets.md`)
 - [ ] Sesuaikan teks homepage dengan gaya kelompok
 
 **Perlu bisa menjelaskan:** warna dan font dari referensi, komponen `x-kartu-makanan`, dan perubahan layout di HP.
 
 ## 4. Asmara Mawaddah: pesanan
 
-**File:** `PesananController`, `PesananMasukController`, `DasborController`, `Services/LayananPesanan.php`, `Enums/StatusPesanan.php`, `Pesanan.php`, `pesanan/`, `dasbor/`
+**File:** `PesananController`, `PesananMasukController`, `DasborController`, `Services/LayananPesanan.php`, `Enums/StatusPesanan.php`, `Enums/MetodeBayar.php`, `components/qris`, `Pesanan.php`, `pesanan/`, `dasbor/`
 
 - [ ] Uji alur lengkap dengan dua browser: satu mahasiswa, satu penjual
 - [ ] Uji pembatalan dan pastikan stok kembali satu kali
+- [ ] Uji pembayaran tunai (cek kembalian) dan QRIS
 - [ ] Baca `LayananPesanan.php` sampai paham tiap langkahnya
-- [ ] Putuskan bersama kelompok aturan yang bertanda di bawah
 
 **Perlu bisa menjelaskan:** transaction, penguncian baris, alasan harga disimpan di pesanan, dan cara mencegah stok negatif.
 
-## Aturan yang saya tetapkan dan perlu disetujui kelompok
+## Aturan aplikasi
+
+Tiga baris pertama sudah diputuskan kelompok. Sisanya usulan yang masih bisa diubah.
 
 | Aturan | Pilihan saat ini |
 |---|---|
-| Pembayaran | Di kios saat mengambil, tidak ada pembayaran online |
+| Pembayaran | Di kios, tunai atau QRIS. Penjual mencatatnya di web, termasuk yang tunai |
+| Pesanan dibatalkan | Tidak dihapus, tetap ada di riwayat mahasiswa dan penjual |
+| Database | SQLite, sesuai repository |
 | Mahasiswa membatalkan | Hanya saat status Menunggu |
 | Penjual membatalkan | Saat Menunggu atau Siap diambil |
-| Hapus pesanan | Tidak ada. Pesanan dibatalkan, bukan dihapus, supaya riwayat utuh. Ini berbeda dari rencana awal di `modul-asmara.md` |
+| Mitra toko | Ditambah admin, atau penjual mendaftar sendiri. Satu akun penjual untuk satu toko |
 | Kategori | Semua penjual boleh menambah |
 | Toko atau makanan dengan pesanan berjalan | Tidak bisa dihapus |
 

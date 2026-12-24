@@ -2,7 +2,7 @@
 
 Website pemesanan makanan kantin. Mahasiswa melihat makanan yang masih tersedia, memesan, lalu mengambil dan membayar di kios. Penjual mengelola toko, makanan, dan pesanan masuk.
 
-Dibuat dengan Laravel 13, Blade, Tailwind CSS 4, dan SQLite atau MySQL/MariaDB.
+Dibuat dengan Laravel 13, Blade, Tailwind CSS 4, dan SQLite.
 
 ## Menjalankan di laptop
 
@@ -24,9 +24,9 @@ Di Windows PowerShell, ganti `cp` dengan `copy` dan `touch database/database.sql
 
 Buka http://localhost:8000. Saat mengubah tampilan, jalankan juga `npm run dev` di terminal kedua.
 
-### Memakai MySQL/MariaDB
+### Memakai MySQL/MariaDB (opsional)
 
-Buat database kosong, lalu ubah `.env` sebelum `migrate`:
+Kelompok memakai SQLite. Bila suatu saat perlu pindah, buat database kosong, lalu ubah `.env` sebelum `migrate`:
 
 ```
 DB_CONNECTION=mysql
@@ -52,12 +52,33 @@ Hanya untuk uji coba, dibuat oleh `migrate --seed`. Kata sandi semuanya `passwor
 
 | Peran | Email |
 |---|---|
+| Admin (tim, menambah mitra toko) | admin@kantinhemat.test |
 | Mahasiswa | mahasiswa@kantinhemat.test |
 | Penjual Dapur Nusantara | penjual1@kantinhemat.test |
 | Penjual Kuah Hangat | penjual2@kantinhemat.test |
 | Penjual Camilan Sore | penjual3@kantinhemat.test |
+| Penjual Lauk Rumahan | penjual4@kantinhemat.test |
 
 Nama toko, harga, dan stok pada data contoh adalah karangan untuk uji coba. Batas jam pengambilannya 20.30 sampai 21.30, jadi setelah jam itu makanan tidak bisa dipesan. Untuk presentasi malam hari, ubah batas jamnya lewat akun penjual.
+
+## Menambah mitra toko
+
+Ada dua cara:
+
+1. **Oleh tim:** masuk sebagai admin, buka **Mitra toko**, lalu **Tambah mitra**. Toko dan akun penjualnya dibuat sekaligus.
+2. **Oleh penjual sendiri:** pilih **Daftar**, pilih peran penjual, lalu isi data toko.
+
+Di server sungguhan akun admin tidak dibuat otomatis. Buat lewat `php artisan tinker`:
+
+```php
+App\Models\User::create(['name' => 'Nama', 'email' => 'email@contoh.id', 'password' => 'kata-sandi-kuat', 'role' => 'admin']);
+```
+
+## Pembayaran
+
+Pembayaran dilakukan di kios dengan tunai atau QRIS, dan selalu dicatat penjual lewat **Terima pembayaran** sebelum pesanan selesai.
+
+QR bawaan hanya contoh dan tidak bisa dipakai membayar. QRIS asli diterbitkan bank atau penyedia pembayaran untuk tiap toko. Setelah punya gambarnya, unggah di **Toko saya**.
 
 ## Menjalankan test
 

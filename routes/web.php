@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DasborController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\MitraController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\PesananMasukController;
 use App\Http\Controllers\TokoController;
@@ -39,6 +40,12 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->whereNumber('pesanan')->name('pesanan.show');
     Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->whereNumber('pesanan')->name('pesanan.batal');
+});
+
+// Fitur khusus admin: kelola mitra toko
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::resource('mitra', MitraController::class)->except('show')->parameters(['mitra' => 'toko']);
+    Route::patch('/mitra/{id}/pulihkan', [MitraController::class, 'pulihkan'])->whereNumber('id')->name('mitra.pulihkan');
 });
 
 // Fitur khusus penjual
