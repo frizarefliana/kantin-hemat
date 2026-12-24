@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DasborController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PesananController;
+use App\Http\Controllers\PesananMasukController;
 use App\Http\Controllers\TokoController;
 use App\Http\Controllers\MakananController;
 use Illuminate\Support\Facades\Route;
@@ -25,8 +28,27 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
+// Fitur khusus mahasiswa
+Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
+    Route::get('/akun', [DasborController::class, 'mahasiswa'])->name('akun');
+    Route::put('/akun', [DasborController::class, 'simpanProfil'])->name('akun.simpan');
+
+    Route::get('/makanan/{makanan}/pesan', [PesananController::class, 'mulai'])->whereNumber('makanan')->name('pesanan.mulai');
+    Route::post('/makanan/{makanan}/pesan', [PesananController::class, 'store'])->whereNumber('makanan')->middleware('throttle:20,1')->name('pesanan.store');
+    Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
+    Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->whereNumber('pesanan')->name('pesanan.show');
+    Route::patch('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->whereNumber('pesanan')->name('pesanan.batal');
+});
+
 // Fitur khusus penjual
 Route::middleware(['auth', 'role:penjual'])->group(function () {
+
+    Route::get('/dasbor', [DasborController::class, 'penjual'])->name('dasbor');
+
+    // Pesanan masuk
+    Route::get('/pesanan-masuk', [PesananMasukController::class, 'index'])->name('pesanan-masuk.index');
+    Route::get('/pesanan-masuk/{pesanan}', [PesananMasukController::class, 'show'])->whereNumber('pesanan')->name('pesanan-masuk.show');
+    Route::patch('/pesanan-masuk/{pesanan}', [PesananMasukController::class, 'update'])->whereNumber('pesanan')->name('pesanan-masuk.update');
 
     // Kelola toko
     Route::get('/toko-saya', [TokoController::class, 'mine'])->name('toko.saya');
