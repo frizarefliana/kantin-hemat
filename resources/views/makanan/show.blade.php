@@ -15,7 +15,7 @@
         @if ($makanan->foto)
 
             <img
-                src="{{ asset('storage/'.$makanan->foto) }}"
+                src="{{ $makanan->foto_url }}"
                 alt="{{ $makanan->nama_makanan }}"
                 class="aspect-4/3 w-full object-cover rounded-2xl"
             >

@@ -29,6 +29,16 @@ class Makanan extends Model
         'stok' => 'integer',
     ];
 
+    // Foto unggahan ada di storage, foto bawaan proyek ada di public/images.
+    public function getFotoUrlAttribute(): ?string
+    {
+        if (! $this->foto) {
+            return null;
+        }
+
+        return asset(str_starts_with($this->foto, 'images/') ? $this->foto : 'storage/'.$this->foto);
+    }
+
     public function toko()
     {
         return $this->belongsTo(Toko::class);

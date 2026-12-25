@@ -12,8 +12,8 @@ class MakananController extends Controller
     // Katalog, pencarian, dan filter makanan
     public function index(Request $request)
     {
-        $q = $request->string('q')->trim()->toString();
-        $kategori_id = $request->integer('kategori_id');
+        $q = $this->kataKunci($request);
+        $kategori_id = is_numeric($request->query('kategori_id')) ? (int) $request->query('kategori_id') : 0;
 
         $kategoris = Kategori::orderBy('nama_kategori')->get();
 

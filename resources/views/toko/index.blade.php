@@ -6,7 +6,7 @@
 <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
 @forelse ($tokos as $toko)
 <a href="{{ route('toko.show', $toko) }}" class="group">
-@if ($toko->foto)<img src="{{ asset('storage/'.$toko->foto) }}" alt="{{ $toko->nama_toko }}" class="aspect-4/3 w-full object-cover rounded-2xl">@endif
+@if ($toko->foto)<img src="{{ $toko->foto_url }}" alt="{{ $toko->nama_toko }}" class="aspect-4/3 w-full object-cover rounded-2xl">@endif
 <h2 class="mt-3 text-xl font-semibold group-hover:text-tomato">{{ $toko->nama_toko }}</h2>
 <p>{{ $toko->alamat }}</p>
 </a>
