@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Paginator::defaultView('components.paginasi');
+
+        // Pemakaian: @rupiah($makanan->harga_diskon) menghasilkan Rp9.000
+        Blade::directive('rupiah', fn (string $nilai) => "<?php echo 'Rp'.number_format((float) ({$nilai}), 0, ',', '.'); ?>");
     }
 }

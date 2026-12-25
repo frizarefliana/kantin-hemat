@@ -28,10 +28,14 @@ class AuthController extends Controller {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('toko.index')->with('ok', 'Anda sudah keluar.');
+        return redirect()->route('home')->with('ok', 'Kamu sudah keluar.');
     }
     private function home(string $message) {
-        $route = Auth::user()->role === 'penjual' ? 'toko.saya' : 'toko.index';
-        return redirect()->route($route)->with('ok', $message);
+        $user = Auth::user();
+        if ($user->role === 'penjual') {
+            return redirect()->route($user->toko ? 'dasbor' : 'toko.saya')->with('ok', $message);
+        }
+        // Mahasiswa kembali ke halaman yang tadi ingin dibuka, misalnya form pesanan.
+        return redirect()->intended(route('makanan.index'))->with('ok', $message);
     }
 }

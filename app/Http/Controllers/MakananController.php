@@ -28,8 +28,11 @@ class MakananController extends Controller
             ->when($kategori_id, function ($query) use ($kategori_id) {
                 $query->where('kategori_id', $kategori_id);
             })
+            // Makanan yang stoknya habis ditampilkan paling akhir.
+            ->orderByRaw('stok > 0 desc')
             ->latest()
-            ->paginate(9)
+            ->latest('id')
+            ->paginate(12)
             ->withQueryString();
 
         return view('makanan.index', compact(
@@ -146,6 +149,10 @@ class MakananController extends Controller
     public function destroy(Request $request, Makanan $makanan)
     {
         $this->checkOwner($request, $makanan);
+
+        if ($makanan->pesanans()->aktif()->exists()) {
+            return back()->with('error', 'Makanan ini masih punya pesanan yang belum selesai.');
+        }
 
         $makanan->delete();
 

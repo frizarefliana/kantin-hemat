@@ -1,22 +1,105 @@
+@import '@fontsource/damion/latin-400.css';
+@import '@fontsource-variable/alegreya/wght.css';
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Warna diambil dari referensi Wix wh-1155 */
 @theme {
-    --color-ivory: #f6f1e7;
-    --color-tomato: #c7352b;
-    --color-burgundy: #7a1f1f;
-    --color-charcoal: #23201e;
-    --font-display: 'Anton', Impact, sans-serif;
-    --font-sans: 'Work Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-navy: #110983;
+    --color-pink: #fdcfcf;
+    --color-rose: #f5afaf;
+    --font-script: 'Damion', 'Brush Script MT', cursive;
+    --font-serif: 'Alegreya Variable', Georgia, serif;
+    --default-font-family: var(--font-serif);
+}
+
+@layer base {
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body { @apply bg-navy text-white text-lg leading-snug tracking-wide; }
+    /* Teks normal mewarisi warna section: navy di area terang, putih di area navy */
+    [data-tone='light'] { @apply text-navy; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    dialog { color: inherit; }
 }
 
 @layer components {
-    .btn { @apply inline-block rounded-full bg-tomato px-5 py-2.5 font-semibold text-white transition hover:bg-burgundy; }
-    .field { @apply mt-1 block w-full rounded-lg border border-charcoal/30 bg-white px-3 py-2.5; }
-    .heading { @apply font-display text-5xl uppercase sm:text-7xl; }
-    .toast { @apply fixed bottom-5 right-5 z-10 rounded-lg bg-charcoal px-5 py-3 text-white; animation: hilang .5s 4s forwards; }
+    .judul { @apply font-script leading-none tracking-normal; font-size: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem); }
+    .judul-kecil { @apply font-script leading-none tracking-normal text-3xl; }
+    .harga { @apply font-script tracking-normal text-2xl leading-none; }
+
+    /* Tombol miring khas referensi */
+    .btn-miring {
+        @apply inline-block bg-white px-9 py-3.5 text-center text-lg tracking-[.14em] text-navy transition duration-300;
+        transform: rotate(-4deg);
+    }
+    .btn-miring:hover { transform: rotate(0); @apply bg-rose; }
+
+    .btn { @apply inline-block border border-navy bg-navy px-6 py-3 text-center tracking-[.08em] text-white transition; }
+    .btn:hover { @apply bg-white text-navy; }
+    .btn:disabled { @apply cursor-not-allowed opacity-50; }
+    .btn-garis { @apply inline-block border border-current px-5 py-2.5 text-center tracking-[.08em] transition; }
+    .btn-garis:hover { @apply bg-white text-navy; }
+    [data-tone='light'] .btn-garis:hover { @apply bg-navy text-white; }
+    .tautan { @apply underline decoration-1 underline-offset-4 hover:decoration-2; }
+
+    /* Input hanya bergaris bawah */
+    .field { @apply mt-1 block w-full rounded-none border-0 border-b border-current bg-transparent px-0 py-2 text-lg; }
+    .field:focus { outline: none; box-shadow: 0 2px 0 currentColor; }
+    select.field option { @apply bg-white text-navy; }
+    .galat { @apply mt-1 block text-base font-bold; }
+
+    /* Panel dengan lekukan setengah lingkaran di tepi atas */
+    .panel { @apply relative mx-4 sm:mx-10; }
+    .lekuk::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: -1px;
+        width: 7rem;
+        height: 3.5rem;
+        translate: -50% 0;
+        border-radius: 0 0 7rem 7rem;
+        background: var(--color-navy);
+    }
+
+    /* Sudut foto terpotong */
+    .potong { clip-path: polygon(1.75rem 0, 100% 0, 100% calc(100% - 1.75rem), calc(100% - 1.75rem) 100%, 0 100%, 0 1.75rem); }
+
+    /* Tepi bergerigi seperti struk */
+    .struk {
+        padding-bottom: 3rem;
+        -webkit-mask: radial-gradient(circle at 50% 100%, transparent 7px, #000 7.5px) 50% 100% / 20px 100% repeat-x;
+        mask: radial-gradient(circle at 50% 100%, transparent 7px, #000 7.5px) 50% 100% / 20px 100% repeat-x;
+    }
+
+    /* Judul hero memakai garis tepi navy supaya tetap terbaca di atas foto */
+    .judul-hero {
+        @apply font-script text-pink tracking-normal;
+        font-size: 17vw;
+        line-height: .9;
+        -webkit-text-stroke: .055em var(--color-navy);
+        paint-order: stroke fill;
+    }
+
+    .lencana { @apply inline-block whitespace-nowrap border border-navy px-3 py-1 text-base leading-tight; }
+    .galeri { scrollbar-width: none; scroll-snap-type: x proximity; }
+    .galeri::-webkit-scrollbar { display: none; }
+
+    dialog.modal { @apply m-auto w-[min(30rem,calc(100vw-2rem))] bg-white p-8 text-navy; }
+    dialog::backdrop { background: rgb(17 9 131 / .6); }
+    dialog.laci { @apply m-0 ml-auto h-dvh max-h-none w-[min(30rem,100vw)] max-w-none overflow-y-auto bg-rose p-6 text-navy; }
+    dialog.laci[open] { animation: geser .35s ease-out; }
+
+    .pesan { @apply fixed bottom-6 left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 bg-white px-6 py-4 text-navy shadow-[0_0_0_2px_var(--color-navy)]; animation: hilang .5s 6s forwards; }
 }
+
+@keyframes geser { from { translate: 100% 0; } }
 @keyframes hilang { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition-duration: .01ms !important; }
+    dialog.laci[open] { animation: none; }
+}
