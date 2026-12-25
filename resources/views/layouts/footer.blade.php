@@ -19,7 +19,7 @@
                 <a href="{{ route('toko.index') }}" class="hover:underline">Toko</a>
                 <a href="{{ route('home') }}#cara-pesan" class="hover:underline">Cara pesan</a>
             </nav>
-            <p class="font-script text-[17vw] leading-none sm:text-[15vw] tracking-normal lg:text-[8.6vw]" aria-hidden="true">KantinHemat.</p>
+            <p class="font-script text-[12.5vw] leading-none tracking-normal sm:text-[11.5vw] lg:text-[6.6vw]" aria-hidden="true">KantinHemat.</p>
         </div>
     </div>
 

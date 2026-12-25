@@ -4,6 +4,19 @@
 
 @source '../../storage/framework/views/*.php';
 
+/*
+ * Font judul: Keep on Truckin' FW (c) 2003 Brain Eaters Font Co./Brad O. Nelson.
+ * Gratis untuk proyek pribadi dan non-komersial, boleh disebarkan asal PDF Read Me ikut disertakan.
+ * File dan lisensinya ada di public/fonts/keep-on-truckin/. Jangan dipakai untuk usaha berbayar.
+ */
+@font-face {
+    font-family: 'Keep on Truckin';
+    src: url('/fonts/keep-on-truckin/KeeponTruckin.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* Ukuran huruf. Tulisan kecil sengaja dibuat sedikit lebih besar dari bawaan Tailwind supaya mudah dibaca di HP. */
 @theme {
     --text-sm: 1rem;
@@ -19,6 +32,11 @@
     --font-script: 'Damion', 'Brush Script MT', cursive;
     --font-serif: 'Alegreya Variable', Georgia, serif;
     --default-font-family: var(--font-serif);
+}
+
+/* Judul, harga, dan logo memakai Keep on Truckin. Damion hanya cadangan bila file font gagal dimuat. */
+@theme {
+    --font-script: 'Keep on Truckin', 'Damion', 'Brush Script MT', cursive;
 }
 
 @layer base {
@@ -59,16 +77,10 @@
 
     /* Panel dengan lekukan setengah lingkaran di tepi atas */
     .panel { @apply relative mx-4 sm:mx-10; }
-    .lekuk::before {
-        content: '';
-        position: absolute;
-        left: 50%;
-        top: -1px;
-        width: 7rem;
-        height: 3.5rem;
-        translate: -50% 0;
-        border-radius: 0 0 7rem 7rem;
-        background: var(--color-navy);
+    /* Lekukan dipotong dari panel, jadi gradasi latar di belakangnya ikut terlihat */
+    .lekuk {
+        -webkit-mask: radial-gradient(3.5rem 3.5rem at 50% 0, transparent calc(100% - 1px), #000);
+        mask: radial-gradient(3.5rem 3.5rem at 50% 0, transparent calc(100% - 1px), #000);
     }
 
     /* Sudut foto terpotong */
@@ -84,9 +96,9 @@
     /* Judul hero memakai garis tepi navy supaya tetap terbaca di atas foto */
     .judul-hero {
         @apply font-script text-pink tracking-normal;
-        font-size: 17vw;
-        line-height: .9;
-        -webkit-text-stroke: .055em var(--color-navy);
+        font-size: clamp(2.6rem, .4rem + 6.9vw, 7.25rem);
+        line-height: .95;
+        -webkit-text-stroke: .045em var(--color-navy);
         paint-order: stroke fill;
     }
 
@@ -107,17 +119,25 @@
  * Warnanya tetap dari referensi Wix, hanya diberi kedalaman.
  */
 @layer components {
-    /* Latar biru tua dengan cahaya ungu lembut di beberapa titik */
-    body {
-        background-image:
-            radial-gradient(60rem 40rem at 10% 0%, rgb(66 45 214 / .55), transparent 70%),
-            radial-gradient(50rem 50rem at 100% 35%, rgb(52 32 190 / .4), transparent 70%),
-            radial-gradient(60rem 45rem at 0% 75%, rgb(66 45 214 / .35), transparent 70%);
-        background-color: var(--color-navy);
+    /*
+     * Tiga gradasi utama. Ubah di sini supaya seluruh website ikut berubah.
+     * utama: latar halaman, biru tua ke ungu
+     * panel: panel merah muda
+     * aksen: lencana dan sorotan kecil
+     */
+    :root {
+        --gradasi-utama: linear-gradient(175deg, #0b0566 0%, #110983 22%, #23139e 48%, #3a1cb2 72%, #5226b6 100%);
+        --gradasi-cahaya:
+            radial-gradient(55rem 38rem at 85% 6%, rgb(253 207 207 / .22), transparent 70%),
+            radial-gradient(50rem 40rem at 0% 40%, rgb(96 60 230 / .35), transparent 70%),
+            radial-gradient(45rem 40rem at 100% 80%, rgb(245 175 175 / .14), transparent 70%);
+        --gradasi-panel: linear-gradient(165deg, #ffe6e6 0%, var(--color-pink) 45%, #f8baba 100%);
+        --gradasi-aksen: linear-gradient(120deg, #ffe9ec 0%, var(--color-pink) 40%, #f59fb0 100%);
     }
 
-    /* Panel merah muda: dari merah muda terang ke merah muda tua */
-    .bg-pink { background-image: linear-gradient(165deg, #ffe6e6 0%, var(--color-pink) 45%, #f8baba 100%); }
+    body { background: var(--gradasi-cahaya), var(--gradasi-utama); background-color: var(--color-navy); }
+
+    .bg-pink { background-image: var(--gradasi-panel); }
     .bg-rose { background-image: linear-gradient(165deg, #f9c3c3, var(--color-rose)); }
 
     /* Panel putih dengan sedikit rona merah muda di bawah */
@@ -156,14 +176,74 @@
         filter: saturate(1.12) contrast(1.05) brightness(1.02) sepia(.06) drop-shadow(14px 14px 0 rgb(0 0 40 / .45));
     }
 
-    /* Foto hero diberi bayangan gelap tipis di tepi bawah supaya tombol lebih menonjol */
-    .judul-hero ~ div::after {
-        content: '';
+}
+
+/*
+ * Hero: judul besar dengan foto makanan bertumpuk.
+ * Urutan lapisan dari belakang: foto meja pudar, dekorasi transparan,
+ * makanan jauh, makanan samping, piring utama, judul, lalu satu makanan di depan judul.
+ */
+@layer components {
+    .hero { isolation: isolate; background: radial-gradient(42rem 30rem at 50% 42%, rgb(253 207 207 / .2), transparent 70%); }
+
+    .hero-latar {
         position: absolute;
         inset: 0;
-        pointer-events: none;
-        background: linear-gradient(180deg, transparent 60%, rgb(17 9 131 / .35));
-        clip-path: polygon(1.75rem 0, 100% 0, 100% calc(100% - 1.75rem), calc(100% - 1.75rem) 100%, 0 100%, 0 1.75rem);
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: .16;
+        mix-blend-mode: luminosity;
+        -webkit-mask: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 85%);
+        mask: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 85%);
+    }
+
+    .hero-bulat { position: absolute; z-index: -1; border-radius: 9999px; filter: blur(3.5rem); pointer-events: none; }
+    .hero-bulat-1 { width: 26rem; height: 26rem; left: -6rem; top: 4rem; background: rgb(245 159 176 / .35); }
+    .hero-bulat-2 { width: 22rem; height: 22rem; right: -4rem; bottom: -2rem; background: rgb(120 80 255 / .45); }
+    .hero-cincin {
+        position: absolute; z-index: -1; pointer-events: none;
+        width: 34rem; height: 34rem; left: 50%; top: 52%; translate: -50% -50%;
+        border: 2px dashed rgb(253 207 207 / .35); border-radius: 9999px;
+    }
+
+    .hero-makanan { position: absolute; pointer-events: none; user-select: none; height: auto; }
+
+    /* Piring utama di belakang judul */
+    .hero-piring { z-index: 3; width: min(30rem, 62vw); left: 50%; top: 50%; translate: -12% -45%; opacity: .88; }
+    /* Makanan samping, sedikit transparan */
+    .hero-sup { z-index: 2; width: min(22rem, 40vw); left: -5rem; top: 6.5rem; opacity: .75; }
+    .hero-salad { z-index: 2; width: min(20rem, 38vw); right: -4rem; bottom: 1rem; opacity: .8; }
+    /* Makanan jauh, buram dan paling transparan */
+    .hero-minuman { z-index: 1; width: 9rem; right: 22%; top: 6rem; opacity: .38; }
+    /* Satu makanan di depan judul, menutup sedikit sudutnya */
+    .hero-kerang { z-index: 20; width: 7.5rem; left: calc(50% - 26rem); top: 9rem; rotate: -14deg; opacity: .97; }
+
+    /* Bayangan lembut, dan color grading yang sama dengan foto lain */
+    main .hero img.hero-makanan { filter: saturate(1.12) contrast(1.05) brightness(1.02) sepia(.06) drop-shadow(0 1.4rem 1.6rem rgb(5 0 60 / .45)); }
+    main .hero img.hero-minuman { filter: saturate(1.1) blur(3px); }
+
+    .hero-sapa {
+        display: inline-block; padding: .35rem 1.1rem; border-radius: 9999px;
+        background-image: var(--gradasi-aksen); color: var(--color-navy); font-weight: 700; letter-spacing: .06em;
+        box-shadow: 0 .5rem 1.5rem rgb(5 0 60 / .3);
+    }
+    .hero-deskripsi { text-shadow: 0 2px 12px rgb(5 0 60 / .8); }
+
+    /* HP: lebih sedikit makanan, posisinya digeser supaya judul tetap terbaca */
+    @media (max-width: 639px) {
+        .hero-piring { width: 20rem; opacity: .32; translate: -50% -50%; top: 46%; }
+        .hero-sup { width: 10rem; left: -3.5rem; top: 4.5rem; opacity: .8; }
+        .hero-salad { width: 10rem; right: -3rem; bottom: -1rem; }
+        .hero-kerang, .hero-minuman, .hero-cincin { display: none; }
+    }
+
+    /* Tablet: kerang dipindah supaya tidak menutup deskripsi */
+    @media (min-width: 640px) and (max-width: 1023px) {
+        .hero-piring { translate: -50% -48%; opacity: .5; }
+        .hero-kerang { left: 4%; top: 6.5rem; width: 6rem; }
+        .hero-salad { width: 15rem; bottom: -2.5rem; }
     }
 }
 

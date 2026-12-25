@@ -4,25 +4,37 @@
 
 @section('content')
 
-{{-- 1. Hero --}}
-<section class="relative pt-24 sm:pt-20">
-    <h1 class="judul-hero relative z-10 whitespace-nowrap text-center">KantinHemat.</h1>
+{{-- 1. Hero: judul besar dengan foto makanan bertumpuk, semua dari foto hero --}}
+<section class="hero relative overflow-hidden px-5 pb-24 pt-36 sm:min-h-[46rem] sm:pb-28 sm:pt-44 lg:min-h-[48rem]">
+    <img
+        src="{{ asset('images/hero/hero-1920.webp') }}"
+        srcset="{{ asset('images/hero/hero-960.webp') }} 960w, {{ asset('images/hero/hero-1920.webp') }} 1920w"
+        sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" class="hero-latar"
+    >
 
-    <div class="relative mx-4 -mt-[6vw] sm:mx-10">
-        <img
-            src="{{ asset('images/hero/hero-1920.webp') }}"
-            srcset="{{ asset('images/hero/hero-960.webp') }} 960w, {{ asset('images/hero/hero-1920.webp') }} 1920w"
-            sizes="(min-width: 640px) calc(100vw - 5rem), 100vw"
-            alt="Meja penuh hidangan dilihat dari atas: mi kuah, lumpia, salad, dan nasi"
-            width="1920" height="1080" fetchpriority="high"
-            class="potong aspect-4/5 w-full object-cover sm:aspect-video"
-        >
-        <a href="{{ route('makanan.index') }}" class="btn-miring absolute -bottom-6 right-6 z-10 sm:right-[8%]">Lihat makanan</a>
+    <span class="hero-bulat hero-bulat-1" aria-hidden="true"></span>
+    <span class="hero-bulat hero-bulat-2" aria-hidden="true"></span>
+    <span class="hero-cincin" aria-hidden="true"></span>
+
+    <img src="{{ asset('images/hero/melayang-minuman.webp') }}" alt="" width="380" height="380" class="hero-makanan hero-minuman">
+    <img src="{{ asset('images/hero/melayang-sup.webp') }}" alt="" width="720" height="720" class="hero-makanan hero-sup">
+    <img src="{{ asset('images/hero/melayang-salad.webp') }}" alt="" width="640" height="640" class="hero-makanan hero-salad">
+    <img src="{{ asset('images/hero/melayang-piring.webp') }}" alt="" width="900" height="900" class="hero-makanan hero-piring">
+    <img src="{{ asset('images/hero/melayang-kerang.webp') }}" alt="" width="440" height="599" class="hero-makanan hero-kerang">
+
+    <div class="relative z-10 mx-auto max-w-6xl text-center">
+        <p class="hero-sapa">Makanan layak, harga diskon</p>
+        <h1 class="judul-hero mt-7">Makan Enak,<br>Hemat Setiap Hari!</h1>
+        <p class="hero-deskripsi mx-auto mt-8 max-w-xl text-xl">Temukan makanan layak konsumsi dari kantin dan warung sekitar kampus dengan harga diskon. Pesan lebih mudah melalui KantinHemat.</p>
+        <div class="mt-11 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
+            <a href="{{ route('makanan.index') }}" class="btn-miring">Jelajahi menu</a>
+            <a href="{{ auth()->check() ? route('makanan.index') : route('register') }}" class="btn">Mulai pesan</a>
+        </div>
     </div>
 </section>
 
 {{-- Teks berjalan --}}
-<div class="overflow-hidden pb-6 pt-20 sm:pt-24">
+<div class="overflow-hidden pb-6 pt-2 sm:pt-4">
 <div class="pita -mx-[5%] -rotate-2 bg-pink py-3 text-navy" role="note" aria-label="Makanan layak konsumsi, harga diskon, ambil di tempat, kurangi makanan terbuang">
     <div class="pita-isi flex w-max" aria-hidden="true">
         @foreach (range(1, 2) as $salinan)
@@ -67,8 +79,9 @@
             @endforeach
         </div>
 
-        <a href="{{ route('makanan.index') }}" class="btn-miring absolute -bottom-7 left-1/2 -ml-32 w-64">Semua makanan</a>
     </section>
+    {{-- Tombol di luar panel, karena panel berlekuk memotong apa pun yang keluar dari tepinya --}}
+    <div class="relative z-10 -mt-7 text-center"><a href="{{ route('makanan.index') }}" class="btn-miring w-64">Semua makanan</a></div>
 @endif
 
 {{-- 4. Kategori --}}
@@ -78,7 +91,7 @@
         <ul class="mt-14 flex flex-wrap justify-center gap-x-10 gap-y-4 text-4xl sm:text-6xl">
             @foreach ($kategoris as $kategori)
                 <li>
-                    <a href="{{ route('makanan.index', ['kategori_id' => $kategori->id]) }}" class="decoration-2 underline-offset-8 transition-colors hover:text-pink hover:underline">
+                    <a href="{{ route('makanan.index', ['kategori_id' => $kategori->id]) }}" class="font-script tracking-normal decoration-2 underline-offset-8 transition-colors hover:text-pink hover:underline">
                         {{ $kategori->nama_kategori }}<sup class="ml-1 text-lg">{{ $kategori->makanans_count }}</sup>
                     </a>
                 </li>
