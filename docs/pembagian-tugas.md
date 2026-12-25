@@ -8,7 +8,7 @@ Panduan kerja lengkap untuk 3 anggota: siapa mengerjakan apa, urutannya, perinta
 2. [Backend dan frontend per modul](#2-backend-dan-frontend-per-modul)
 3. [Urutan pengerjaan](#3-urutan-pengerjaan)
 4. [Langkah 0: persiapan](#4-langkah-0-persiapan)
-5. [Langkah 1 sampai 8](#5-langkah-1-sampai-8)
+5. [Langkah 1 sampai 8](#5-langkah-1-sampai-8), termasuk [tambahan animasi](#tambahan-animasi-dan-tampilan)
 6. [Langkah 9: pengujian bersama dan presentasi](#6-langkah-9-pengujian-bersama-dan-presentasi)
 7. [Aturan bersama](#7-aturan-bersama)
 8. [Kode lengkap per langkah](#8-kode-lengkap-per-langkah)
@@ -822,6 +822,483 @@ git push origin feature/harga-diskon
 **Harus bisa dijelaskan saat presentasi:** Cara persen diskon dihitung dan masalah makanan terbuang yang diselesaikan.
 
 **Selesai bila** test lulus dan Pull Request sudah digabung. Kabari semua anggota untuk mulai Langkah 9.
+
+### Tambahan animasi dan tampilan
+
+Animasi dan penyempurnaan tampilan ditambahkan setelah branch dibuat. Animasi Langkah 2 adalah bagian Asmara, dan animasi Langkah 8 bagian Elsa.
+
+| Animasi | Langkah | Pengerja | Commit |
+|---|---|---|---|
+| Hero saat halaman dibuka, muncul saat digulir, mangkuk berputar | 2 | Asmara | feat: animasi saat halaman dibuka dan saat digulir |
+| Stok menipis berdenyut, pita teks berjalan, perpindahan halaman halus | 2 | Asmara | feat: stok menipis berdenyut, pita teks berjalan, dan perpindahan halaman halus |
+| Gradasi warna, color grading foto, huruf kecil diperbesar | 2 | Asmara | feat: gradasi warna, color grading foto, dan huruf kecil diperbesar |
+| Coretan harga: garis tergambar, lalu harga diskon dan persen hemat muncul | 8 | Elsa | feat: animasi coretan harga |
+
+Semua animasi otomatis mati bila HP atau laptop memakai pengaturan **kurangi gerakan**. Animasi Langkah 2 ada di dua file terpisah, `resources/css/animasi.css` dan `resources/js/animasi.js`, supaya mudah diubah atau dimatikan.
+
+**Cara Asmara mengambil animasi Langkah 2** (dilakukan sebelum bagian E Langkah 2). Taruh `kantinhemat-animasi.bundle`, `kantinhemat-animasi-2.bundle`, dan `kantinhemat-tampilan.bundle` di folder di atas folder proyek, lalu:
+
+```bash
+git checkout feature/modul-frontend
+git fetch ../kantinhemat-animasi.bundle animasi
+git merge --ff-only FETCH_HEAD
+git fetch ../kantinhemat-animasi-2.bundle animasi
+git merge --ff-only FETCH_HEAD
+git fetch ../kantinhemat-tampilan.bundle animasi
+git merge --ff-only FETCH_HEAD
+npm run build
+git push origin feature/modul-frontend
+```
+
+**Animasi Langkah 8** sudah ada di `feature/harga-diskon` di GitHub, jadi Elsa tidak perlu langkah tambahan. Coretan harga baru bergerak setelah Elsa menjalankan `git merge origin/main` di bagian E Langkah 8, karena butuh file animasi dari Langkah 2.
+
+**Periksa:**
+
+| Lakukan | Hasil yang benar |
+|---|---|
+| Buka `/` dan gulir pelan | Judul, kartu, dan langkah muncul bergantian, dan mangkuk berputar |
+| Lihat pita merah muda di bawah hero | Tulisannya berjalan, dan berhenti saat disentuh kursor |
+| Buka makanan dengan stok 3 atau kurang | Tulisan sisa stok berdenyut |
+| Klik dari katalog ke detail di Chrome | Halaman memudar halus |
+| Bandingkan dengan sebelumnya | Latar biru punya cahaya ungu, panel merah muda bergradasi, foto lebih hidup, dan tulisan kecil lebih besar |
+| Langkah 8: buka detail makanan | Garis coret tergambar, lalu harga merah dan "Hemat" muncul |
+
+#### Kode animasi Langkah 2
+
+**`resources/css/animasi.css`** (file baru)
+
+<details><summary>Lihat kode</summary>
+
+````css
+/*
+ * Animasi KantinHemat
+ * Dipisah dari app.css supaya mudah dimatikan: hapus file ini dan animasi.js dari vite.config.js
+ * dan layouts/app.blade.php. Semua animasi mati bila pengguna memilih "kurangi gerakan".
+ *
+ * Isi: animasi hero, muncul saat digulir, stok menipis berdenyut,
+ * pita teks berjalan, perpindahan halaman, dan mangkuk berputar.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* 1. Hero saat halaman dibuka */
+    .judul-hero { animation: naik 1s cubic-bezier(.2, .7, .2, 1) both; }
+    img[fetchpriority='high'] { animation: masuk-foto 1.3s .15s cubic-bezier(.2, .7, .2, 1) both; }
+    .judul-hero ~ div .btn-miring { animation: tempel 1s .7s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+
+    /* 2. Muncul saat digulir. Kelas .anim dan .muncul dipasang oleh animasi.js */
+    .anim-siap .anim {
+        opacity: 0;
+        translate: 0 2.5rem;
+        transition: opacity .7s ease-out, translate .9s cubic-bezier(.2, .7, .2, 1);
+        transition-delay: var(--tunda, 0ms);
+    }
+    .anim-siap .anim.muncul { opacity: 1; translate: 0 0; }
+
+    /* Galeri masuk dari samping */
+    .anim-siap .galeri .anim { translate: 3rem 0; }
+    .anim-siap .galeri .anim.muncul { translate: 0 0; }
+
+    /* Stok tinggal 3 atau kurang: berdenyut pelan supaya cepat terlihat */
+    .stok-menipis { display: inline-block; animation: denyut 1.4s ease-in-out infinite; }
+
+    /* Pita teks berjalan di homepage. Berhenti saat disentuh kursor. */
+    .pita-isi { animation: jalan 32s linear infinite; }
+    .pita:hover .pita-isi { animation-play-state: paused; }
+
+    /* Perpindahan halaman memudar halus. Dinyalakan di <head> layouts/app.blade.php. */
+    ::view-transition-old(root) { animation: .22s ease-in both pudar; }
+    ::view-transition-new(root) { animation: .38s ease-out both muncul-halaman; }
+
+    /* 3. Mangkuk ikut berputar pelan saat digulir, seperti makanan melayang di referensi Wix */
+    img[src*='/hero/mangkuk'] { will-change: rotate, translate; }
+}
+
+/* Berlaku juga tanpa animasi */
+.stok-menipis { font-weight: 700; }
+.pita { overflow: hidden; }
+
+@keyframes denyut {
+    50% { scale: 1.1; opacity: .65; }
+}
+
+@keyframes jalan {
+    to { translate: -50% 0; }
+}
+
+@keyframes pudar {
+    to { opacity: 0; }
+}
+
+@keyframes muncul-halaman {
+    from { opacity: 0; translate: 0 1rem; }
+}
+
+@keyframes naik {
+    from { opacity: 0; translate: 0 3rem; }
+}
+
+@keyframes masuk-foto {
+    from { opacity: 0; scale: .96; }
+}
+
+@keyframes tempel {
+    from { opacity: 0; transform: rotate(-16deg) scale(.6); }
+}
+````
+
+</details>
+
+**`resources/js/animasi.js`** (file baru)
+
+<details><summary>Lihat kode</summary>
+
+````js
+// Animasi saat digulir. Bila pengguna memilih "kurangi gerakan", tidak ada yang dijalankan.
+const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!diam && 'IntersectionObserver' in window) {
+    const target = document.querySelectorAll([
+        'main .judul',
+        'main .judul + p',
+        'main .grid > a.group',
+        '#cara-pesan li',
+        '.galeri li',
+        'footer .judul',
+        'footer .judul + p',
+    ].join(','));
+
+    const amati = new IntersectionObserver((entri) => {
+        // Elemen yang muncul bersamaan diberi jeda bergantian.
+        entri.filter((e) => e.isIntersecting).forEach((e, i) => {
+            e.target.style.setProperty('--tunda', `${Math.min(i, 5) * 90}ms`);
+            e.target.classList.add('muncul');
+            amati.unobserve(e.target);
+        });
+    }, { rootMargin: '0px 0px -8% 0px' });
+
+    target.forEach((el) => {
+        el.classList.add('anim');
+        // Yang sudah terlihat saat halaman dibuka langsung tampil, supaya tidak berkedip.
+        if (el.getBoundingClientRect().top < innerHeight) el.classList.add('muncul');
+        else amati.observe(el);
+    });
+
+    document.documentElement.classList.add('anim-siap');
+
+    // Mangkuk di homepage berputar dan bergeser pelan mengikuti gulir.
+    const mangkuk = [...document.querySelectorAll('img[src*="/hero/mangkuk"]')];
+    if (mangkuk.length) {
+        let antre = false;
+        const gerak = () => {
+            antre = false;
+            mangkuk.forEach((img, i) => {
+                const r = img.getBoundingClientRect();
+                const posisi = (r.top + r.height / 2) / innerHeight - 0.5;
+                if (Math.abs(posisi) > 1.2) return;
+                const arah = i % 2 ? -1 : 1;
+                img.style.rotate = `${posisi * 50 * arah}deg`;
+                img.style.translate = `0 ${posisi * -70}px`;
+            });
+        };
+        addEventListener('scroll', () => {
+            if (!antre) {
+                antre = true;
+                requestAnimationFrame(gerak);
+            }
+        }, { passive: true });
+        gerak();
+    }
+}
+
+// Kadang browser membatalkan efek pudar, misalnya saat halaman baru tampil sangat cepat.
+// Halaman tetap berpindah biasa, jadi pembatalan itu tidak perlu dilaporkan sebagai error.
+const abaikan = (e) => {
+    const vt = e.viewTransition;
+    if (!vt) return;
+    [vt.ready, vt.finished, vt.updateCallbackDone].forEach((janji) => janji?.catch(() => {}));
+};
+addEventListener('pageswap', abaikan);
+addEventListener('pagereveal', abaikan);
+````
+
+</details>
+
+**`vite.config.js`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -6,5 +6,5 @@ export default defineConfig({
+     plugins: [
+         laravel({
+-            input: ['resources/css/app.css', 'resources/js/app.js'],
++            input: ['resources/css/app.css', 'resources/css/animasi.css', 'resources/js/app.js', 'resources/js/animasi.js'],
+             refresh: true,
+         }),
+````
+
+</details>
+
+**`resources/views/layouts/app.blade.php`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -9,5 +9,11 @@
+     <title>@yield('title') | KantinHemat</title>
+ 
+-    @vite(['resources/css/app.css', 'resources/js/app.js'])
++    @vite(['resources/css/app.css', 'resources/css/animasi.css', 'resources/js/app.js', 'resources/js/animasi.js'])
++
++    {{-- Perpindahan halaman memudar halus (Chrome dan Edge). Harus langsung di sini supaya selalu terbaca. --}}
++    <style>
++        @view-transition { navigation: auto; }
++        @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
++    </style>
+ </head>
+````
+
+</details>
+
+**`resources/views/home.blade.php`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -22,4 +22,22 @@ class="potong aspect-4/5 w-full object-cover sm:aspect-video"
+ </section>
+ 
++{{-- Teks berjalan --}}
++<div class="overflow-hidden pb-6 pt-20 sm:pt-24">
++<div class="pita -mx-[5%] -rotate-2 bg-pink py-3 text-navy" role="note" aria-label="Makanan layak konsumsi, harga diskon, ambil di tempat, kurangi makanan terbuang">
++    <div class="pita-isi flex w-max" aria-hidden="true">
++        @foreach (range(1, 2) as $salinan)
++            <p class="flex shrink-0 items-center">
++                @foreach (range(1, 2) as $ulang)
++                    @foreach (['Makanan layak konsumsi', 'Harga diskon', 'Ambil di tempat', 'Kurangi makanan terbuang'] as $kata)
++                        <span class="whitespace-nowrap px-6 font-script text-3xl tracking-normal sm:text-4xl">{{ $kata }}</span>
++                        <span class="text-xl">&#10022;</span>
++                    @endforeach
++                @endforeach
++            </p>
++        @endforeach
++    </div>
++</div>
++</div>
++
+ {{-- 2. Tentang --}}
+ <section class="relative overflow-x-clip px-5 py-36 sm:py-44">
+````
+
+</details>
+
+**`resources/views/components/kartu-makanan.blade.php`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -31,5 +31,5 @@
+     <p class="mt-1 text-base">
+         @if ($makanan->stok > 0)
+-            <span class="inline-block">Sisa {{ $makanan->stok }},</span>
++            <span @class(['inline-block', 'stok-menipis' => $makanan->stok <= 3])>Sisa {{ $makanan->stok }},</span>
+             <span class="inline-block">ambil sebelum {{ str_replace(':', '.', substr($makanan->batas_jam_ambil, 0, 5)) }}</span>
+         @else
+````
+
+</details>
+
+**`resources/views/makanan/show.blade.php`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -47,5 +47,5 @@
+ 
+             <dl class="mt-8 grid grid-cols-2 border-y border-navy py-5">
+-                <div><dt class="text-base">Sisa stok</dt><dd class="text-2xl font-bold">{{ $makanan->stok > 0 ? $makanan->stok : 'Habis' }}</dd></div>
++                <div><dt class="text-base">Sisa stok</dt><dd @class(['text-2xl font-bold', 'stok-menipis' => $makanan->stok > 0 && $makanan->stok <= 3])>{{ $makanan->stok > 0 ? $makanan->stok : 'Habis' }}</dd></div>
+                 <div><dt class="text-base">Ambil sebelum</dt><dd class="text-2xl font-bold">{{ str_replace(':', '.', substr($makanan->batas_jam_ambil, 0, 5)) }}</dd></div>
+             </dl>
+````
+
+</details>
+
+
+#### Kode gradasi warna dan ukuran huruf (Langkah 2)
+
+**`resources/css/app.css`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -5,4 +5,11 @@
+ @source '../../storage/framework/views/*.php';
+ 
++/* Ukuran huruf. Tulisan kecil sengaja dibuat sedikit lebih besar dari bawaan Tailwind supaya mudah dibaca di HP. */
++@theme {
++    --text-sm: 1rem;
++    --text-base: 1.125rem;
++    --text-lg: 1.25rem;
++}
++
+ /* Warna diambil dari referensi Wix wh-1155 */
+ @theme {
+@@ -96,4 +103,69 @@ @layer components {
+ }
+ 
++/*
++ * Gradasi warna dan color grading foto.
++ * Warnanya tetap dari referensi Wix, hanya diberi kedalaman.
++ */
++@layer components {
++    /* Latar biru tua dengan cahaya ungu lembut di beberapa titik */
++    body {
++        background-image:
++            radial-gradient(60rem 40rem at 10% 0%, rgb(66 45 214 / .55), transparent 70%),
++            radial-gradient(50rem 50rem at 100% 35%, rgb(52 32 190 / .4), transparent 70%),
++            radial-gradient(60rem 45rem at 0% 75%, rgb(66 45 214 / .35), transparent 70%);
++        background-color: var(--color-navy);
++    }
++
++    /* Panel merah muda: dari merah muda terang ke merah muda tua */
++    .bg-pink { background-image: linear-gradient(165deg, #ffe6e6 0%, var(--color-pink) 45%, #f8baba 100%); }
++    .bg-rose { background-image: linear-gradient(165deg, #f9c3c3, var(--color-rose)); }
++
++    /* Panel putih dengan sedikit rona merah muda di bawah */
++    [data-tone='light'].bg-white, [data-tone='light'] > .bg-white { background-image: linear-gradient(180deg, #fff 55%, #fff4f4); }
++
++    /* Judul hero bergradasi merah muda ke putih */
++    .judul-hero {
++        background-image: linear-gradient(180deg, #fff3f3 10%, var(--color-pink) 55%, #f39fa6 95%);
++        -webkit-background-clip: text;
++        background-clip: text;
++        color: transparent;
++    }
++
++    /* Judul di atas latar biru tua: putih ke merah muda */
++    .judul:not([data-tone='light'] .judul, footer .judul) {
++        background-image: linear-gradient(180deg, #fff, #ffd9d9);
++        -webkit-background-clip: text;
++        background-clip: text;
++        color: transparent;
++    }
++
++    /* Tombol biru bergradasi */
++    .btn { background-image: linear-gradient(135deg, #2a1cc4, var(--color-navy) 65%); }
++    .btn:hover { background-image: none; }
++    .btn-miring { box-shadow: 6px 6px 0 rgb(0 0 40 / .35); }
++    .btn-miring:hover { background-image: linear-gradient(135deg, #ffd6d6, var(--color-rose)); }
++
++    /* Color grading foto makanan: sedikit lebih hangat dan hidup, tanpa mengubah warna aslinya.
++       Gambar QRIS dikecualikan supaya tetap mudah dipindai. */
++    main img:is([src*='/images/'], [src*='/storage/']):not([src*='/qris/']),
++    .galeri img {
++        filter: saturate(1.12) contrast(1.05) brightness(1.02) sepia(.06);
++    }
++    /* Mangkuk melayang tetap memakai bayangan aslinya */
++    main img[src*='/hero/mangkuk'] {
++        filter: saturate(1.12) contrast(1.05) brightness(1.02) sepia(.06) drop-shadow(14px 14px 0 rgb(0 0 40 / .45));
++    }
++
++    /* Foto hero diberi bayangan gelap tipis di tepi bawah supaya tombol lebih menonjol */
++    .judul-hero ~ div::after {
++        content: '';
++        position: absolute;
++        inset: 0;
++        pointer-events: none;
++        background: linear-gradient(180deg, transparent 60%, rgb(17 9 131 / .35));
++        clip-path: polygon(1.75rem 0, 100% 0, 100% calc(100% - 1.75rem), calc(100% - 1.75rem) 100%, 0 100%, 0 1.75rem);
++    }
++}
++
+ @keyframes geser { from { translate: 100% 0; } }
+ @keyframes hilang { to { opacity: 0; visibility: hidden; } }
+````
+
+</details>
+
+#### Kode animasi Langkah 8
+
+**`resources/views/components/harga.blade.php`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -1,13 +1,14 @@
+-{{-- Label harga: harga asli dicoret hitam, harga diskon merah, dan persen hemat. --}}
++{{-- Label harga: harga asli dicoret hitam, harga diskon merah, dan persen hemat.
++     Kelas coret, harga-baru, dan lencana-hemat dipakai animasi di app.css. --}}
+ @props(['makanan', 'besar' => false])
+ @php($persen = $makanan->persen_diskon)
+ 
+-<span {{ $attributes->class(['inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-white', $besar ? 'px-5 py-4' : 'px-3 py-2']) }}>
++<span {{ $attributes->class(['label-harga', 'label-harga-besar' => $besar, 'inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-white', $besar ? 'px-5 py-4' : 'px-3 py-2']) }}>
+     @if ($persen > 0)
+-        <s @class(['text-black decoration-black decoration-2', $besar ? 'text-2xl' : 'text-base'])><span class="sr-only">Harga asli </span>@rupiah($makanan->harga_asli)</s>
++        <s @class(['coret text-black decoration-black decoration-2', $besar ? 'text-2xl' : 'text-base'])><span class="sr-only">Harga asli </span>@rupiah($makanan->harga_asli)</s>
+     @endif
+-    <span @class(['harga text-diskon', 'text-5xl' => $besar])><span class="sr-only">Harga diskon </span>@rupiah($makanan->harga_diskon)</span>
++    <span @class(['harga-baru harga text-diskon', 'text-5xl' => $besar])><span class="sr-only">Harga diskon </span>@rupiah($makanan->harga_diskon)</span>
+     @if ($persen > 0)
+-        <span @class(['whitespace-nowrap bg-diskon px-2 font-bold text-white', $besar ? 'text-lg' : 'text-sm'])>Hemat {{ $persen }}%</span>
++        <span @class(['lencana-hemat whitespace-nowrap bg-diskon px-2 font-bold text-white', $besar ? 'text-lg' : 'text-sm'])>Hemat {{ $persen }}%</span>
+     @endif
+ </span>
+````
+
+</details>
+
+**`resources/css/app.css`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -105,2 +105,40 @@ @media (prefers-reduced-motion: reduce) {
+     dialog.laci[open] { animation: none; }
+ }
++
++/*
++ * Animasi label harga: garis coret tergambar di atas harga asli,
++ * lalu harga diskon dan persen hemat muncul.
++ * Di kartu makanan, animasi berjalan saat kartu muncul (kelas .anim dan .muncul dari animasi.js).
++ * Di halaman detail, animasi berjalan saat halaman dibuka.
++ */
++@media (prefers-reduced-motion: no-preference) {
++    .coret { position: relative; text-decoration: none; }
++    .coret::after {
++        content: '';
++        position: absolute;
++        inset-inline: -.15em;
++        top: 52%;
++        height: max(2px, .09em);
++        background: #000;
++        transform-origin: left;
++    }
++
++    .anim-siap .anim:not(.muncul) .coret::after { scale: 0 1; }
++    .anim-siap .anim:not(.muncul) :is(.harga-baru, .lencana-hemat) { opacity: 0; }
++
++    .anim-siap .anim.muncul .coret::after { animation: gores .55s calc(var(--tunda, 0ms) + .4s) cubic-bezier(.6, 0, .2, 1) backwards; }
++    .anim-siap .anim.muncul .harga-baru { animation: letup .6s calc(var(--tunda, 0ms) + .85s) cubic-bezier(.3, 1.6, .5, 1) backwards; }
++    .anim-siap .anim.muncul .lencana-hemat { animation: letup .5s calc(var(--tunda, 0ms) + 1.15s) cubic-bezier(.3, 1.6, .5, 1) backwards; }
++
++    .label-harga-besar .coret::after { animation: gores .6s .5s cubic-bezier(.6, 0, .2, 1) backwards; }
++    .label-harga-besar .harga-baru { animation: letup .65s 1s cubic-bezier(.3, 1.6, .5, 1) backwards; }
++    .label-harga-besar .lencana-hemat { animation: letup .5s 1.3s cubic-bezier(.3, 1.6, .5, 1) backwards; }
++}
++
++@keyframes gores {
++    from { scale: 0 1; }
++}
++
++@keyframes letup {
++    from { opacity: 0; scale: .5; }
++}
+````
+
+</details>
+
 
 ---
 
