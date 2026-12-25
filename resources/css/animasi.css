@@ -1,0 +1,40 @@
+/*
+ * Animasi KantinHemat
+ * Dipisah dari app.css supaya mudah dimatikan: hapus file ini dan animasi.js dari vite.config.js
+ * dan layouts/app.blade.php. Semua animasi mati bila pengguna memilih "kurangi gerakan".
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* 1. Hero saat halaman dibuka */
+    .judul-hero { animation: naik 1s cubic-bezier(.2, .7, .2, 1) both; }
+    img[fetchpriority='high'] { animation: masuk-foto 1.3s .15s cubic-bezier(.2, .7, .2, 1) both; }
+    .judul-hero ~ div .btn-miring { animation: tempel 1s .7s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+
+    /* 2. Muncul saat digulir. Kelas .anim dan .muncul dipasang oleh animasi.js */
+    .anim-siap .anim {
+        opacity: 0;
+        translate: 0 2.5rem;
+        transition: opacity .7s ease-out, translate .9s cubic-bezier(.2, .7, .2, 1);
+        transition-delay: var(--tunda, 0ms);
+    }
+    .anim-siap .anim.muncul { opacity: 1; translate: 0 0; }
+
+    /* Galeri masuk dari samping */
+    .anim-siap .galeri .anim { translate: 3rem 0; }
+    .anim-siap .galeri .anim.muncul { translate: 0 0; }
+
+    /* 3. Mangkuk ikut berputar pelan saat digulir, seperti makanan melayang di referensi Wix */
+    img[src*='/hero/mangkuk'] { will-change: rotate, translate; }
+}
+
+@keyframes naik {
+    from { opacity: 0; translate: 0 3rem; }
+}
+
+@keyframes masuk-foto {
+    from { opacity: 0; scale: 1.06; }
+}
+
+@keyframes tempel {
+    from { opacity: 0; transform: rotate(-16deg) scale(.6); }
+}

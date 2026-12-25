@@ -8,7 +8,7 @@
 
     <title>@yield('title') | KantinHemat</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/animasi.css', 'resources/js/app.js', 'resources/js/animasi.js'])
 </head>
 
 <body class="flex min-h-screen flex-col overflow-x-clip">
