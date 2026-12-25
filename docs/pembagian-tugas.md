@@ -832,11 +832,15 @@ Animasi dan penyempurnaan tampilan ditambahkan setelah branch dibuat. Animasi La
 | Hero saat halaman dibuka, muncul saat digulir, mangkuk berputar | 2 | Asmara | feat: animasi saat halaman dibuka dan saat digulir |
 | Stok menipis berdenyut, pita teks berjalan, perpindahan halaman halus | 2 | Asmara | feat: stok menipis berdenyut, pita teks berjalan, dan perpindahan halaman halus |
 | Gradasi warna, color grading foto, huruf kecil diperbesar | 2 | Asmara | feat: gradasi warna, color grading foto, dan huruf kecil diperbesar |
+| Font Keep on Truckin, gradasi latar, hero dengan makanan bertumpuk | 2 | Asmara | feat: font Keep on Truckin, gradasi latar, dan hero dengan makanan bertumpuk |
+| Font judul Arsenica, judul tanpa gradasi | 2 | Asmara | Ganti font judul ke Arsenica, hapus gradasi pada teks judul |
 | Coretan harga: garis tergambar, lalu harga diskon dan persen hemat muncul | 8 | Elsa | feat: animasi coretan harga |
+
+**Font Arsenica Trial Extrabold** (Arsenica Family by Zetafonts, http://www.zetafonts.com/collection/6238) dipakai untuk judul dan logo. Lisensinya CC BY-NC: boleh untuk tugas kuliah asal Zetafonts disebut (kreditnya ada di footer), tetapi **file font tidak boleh disebarkan**. Karena itu `ArsenicaTrial-Extrabold.ttf` tidak masuk GitHub (diabaikan lewat `.gitignore`), dan **setiap anggota menyalinnya sendiri** ke `public/fonts/arsenica/`. Caranya ada di `public/fonts/arsenica/README.md`. Tanpa file itu website tetap jalan, dan judul memakai **Bagnard** (gratis, lisensi OFL). Versi Trial tidak punya angka, jadi angka dan harga selalu memakai Bagnard. Bila website dipakai untuk usaha atau diunggah ke internet, beli lisensi penuh dari Zetafonts. Judul hero dan judul di latar biru kini **warna polos**, tanpa gradasi.
 
 Semua animasi otomatis mati bila HP atau laptop memakai pengaturan **kurangi gerakan**. Animasi Langkah 2 ada di dua file terpisah, `resources/css/animasi.css` dan `resources/js/animasi.js`, supaya mudah diubah atau dimatikan.
 
-**Cara Asmara mengambil animasi Langkah 2** (dilakukan sebelum bagian E Langkah 2). Taruh `kantinhemat-animasi.bundle`, `kantinhemat-animasi-2.bundle`, dan `kantinhemat-tampilan.bundle` di folder di atas folder proyek, lalu:
+**Cara Asmara mengambil animasi Langkah 2** (dilakukan sebelum bagian E Langkah 2). Taruh `kantinhemat-animasi.bundle`, `kantinhemat-animasi-2.bundle`, `kantinhemat-tampilan.bundle`, `kantinhemat-hero-font.bundle`, dan `kantinhemat-font-arsenica.bundle` di folder di atas folder proyek, lalu:
 
 ```bash
 git checkout feature/modul-frontend
@@ -846,9 +850,15 @@ git fetch ../kantinhemat-animasi-2.bundle animasi
 git merge --ff-only FETCH_HEAD
 git fetch ../kantinhemat-tampilan.bundle animasi
 git merge --ff-only FETCH_HEAD
+git fetch ../kantinhemat-hero-font.bundle animasi
+git merge --ff-only FETCH_HEAD
+git fetch ../kantinhemat-font-arsenica.bundle animasi
+git merge --ff-only FETCH_HEAD
 npm run build
 git push origin feature/modul-frontend
 ```
+
+Lalu salin `ArsenicaTrial-Extrabold.ttf` ke `public/fonts/arsenica/`. File ini tidak ikut ter-push.
 
 **Animasi Langkah 8** sudah ada di `feature/harga-diskon` di GitHub, jadi Elsa tidak perlu langkah tambahan. Coretan harga baru bergerak setelah Elsa menjalankan `git merge origin/main` di bagian E Langkah 8, karena butuh file animasi dari Langkah 2.
 
@@ -860,6 +870,8 @@ git push origin feature/modul-frontend
 | Lihat pita merah muda di bawah hero | Tulisannya berjalan, dan berhenti saat disentuh kursor |
 | Buka makanan dengan stok 3 atau kurang | Tulisan sisa stok berdenyut |
 | Klik dari katalog ke detail di Chrome | Halaman memudar halus |
+| Lihat judul dan heading | Memakai Arsenica (serif tebal bergaya klasik) dengan warna polos, angka memakai Bagnard, dan teks panjang tetap Alegreya |
+| Lihat hero | Judul besar diapit 5 makanan bertumpuk yang melayang pelan, dengan foto meja samar di belakangnya |
 | Bandingkan dengan sebelumnya | Latar biru punya cahaya ungu, panel merah muda bergradasi, foto lebih hidup, dan tulisan kecil lebih besar |
 | Langkah 8: buka detail makanan | Garis coret tergambar, lalu harga merah dan "Hemat" muncul |
 
@@ -1214,6 +1226,469 @@ addEventListener('pagereveal', abaikan);
 +
  @keyframes geser { from { translate: 100% 0; } }
  @keyframes hilang { to { opacity: 0; visibility: hidden; } }
+````
+
+</details>
+
+#### Kode font, gradasi latar, dan hero (Langkah 2)
+
+File baru: `public/fonts/keep-on-truckin/KeeponTruckin.ttf`, PDF lisensinya, dan 5 potongan makanan `public/images/hero/melayang-*.webp` dari foto hero.
+
+**`resources/css/app.css`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -5,4 +5,17 @@
+ @source '../../storage/framework/views/*.php';
+ 
++/*
++ * Font judul: Keep on Truckin' FW (c) 2003 Brain Eaters Font Co./Brad O. Nelson.
++ * Gratis untuk proyek pribadi dan non-komersial, boleh disebarkan asal PDF Read Me ikut disertakan.
++ * File dan lisensinya ada di public/fonts/keep-on-truckin/. Jangan dipakai untuk usaha berbayar.
++ */
++@font-face {
++    font-family: 'Keep on Truckin';
++    src: url('/fonts/keep-on-truckin/KeeponTruckin.ttf') format('truetype');
++    font-weight: normal;
++    font-style: normal;
++    font-display: swap;
++}
++
+ /* Ukuran huruf. Tulisan kecil sengaja dibuat sedikit lebih besar dari bawaan Tailwind supaya mudah dibaca di HP. */
+ @theme {
+@@ -22,4 +35,9 @@ @theme {
+ }
+ 
++/* Judul, harga, dan logo memakai Keep on Truckin. Damion hanya cadangan bila file font gagal dimuat. */
++@theme {
++    --font-script: 'Keep on Truckin', 'Damion', 'Brush Script MT', cursive;
++}
++
+ @layer base {
+     html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+@@ -60,14 +78,8 @@ @layer components {
+     /* Panel dengan lekukan setengah lingkaran di tepi atas */
+     .panel { @apply relative mx-4 sm:mx-10; }
+-    .lekuk::before {
+-        content: '';
+-        position: absolute;
+-        left: 50%;
+-        top: -1px;
+-        width: 7rem;
+-        height: 3.5rem;
+-        translate: -50% 0;
+-        border-radius: 0 0 7rem 7rem;
+-        background: var(--color-navy);
++    /* Lekukan dipotong dari panel, jadi gradasi latar di belakangnya ikut terlihat */
++    .lekuk {
++        -webkit-mask: radial-gradient(3.5rem 3.5rem at 50% 0, transparent calc(100% - 1px), #000);
++        mask: radial-gradient(3.5rem 3.5rem at 50% 0, transparent calc(100% - 1px), #000);
+     }
+ 
+@@ -85,7 +97,7 @@ @layer components {
+     .judul-hero {
+         @apply font-script text-pink tracking-normal;
+-        font-size: 17vw;
+-        line-height: .9;
+-        -webkit-text-stroke: .055em var(--color-navy);
++        font-size: clamp(2.6rem, .4rem + 6.9vw, 7.25rem);
++        line-height: .95;
++        -webkit-text-stroke: .045em var(--color-navy);
+         paint-order: stroke fill;
+     }
+@@ -108,15 +120,23 @@ @layer components {
+  */
+ @layer components {
+-    /* Latar biru tua dengan cahaya ungu lembut di beberapa titik */
+-    body {
+-        background-image:
+-            radial-gradient(60rem 40rem at 10% 0%, rgb(66 45 214 / .55), transparent 70%),
+-            radial-gradient(50rem 50rem at 100% 35%, rgb(52 32 190 / .4), transparent 70%),
+-            radial-gradient(60rem 45rem at 0% 75%, rgb(66 45 214 / .35), transparent 70%);
+-        background-color: var(--color-navy);
++    /*
++     * Tiga gradasi utama. Ubah di sini supaya seluruh website ikut berubah.
++     * utama: latar halaman, biru tua ke ungu
++     * panel: panel merah muda
++     * aksen: lencana dan sorotan kecil
++     */
++    :root {
++        --gradasi-utama: linear-gradient(175deg, #0b0566 0%, #110983 22%, #23139e 48%, #3a1cb2 72%, #5226b6 100%);
++        --gradasi-cahaya:
++            radial-gradient(55rem 38rem at 85% 6%, rgb(253 207 207 / .22), transparent 70%),
++            radial-gradient(50rem 40rem at 0% 40%, rgb(96 60 230 / .35), transparent 70%),
++            radial-gradient(45rem 40rem at 100% 80%, rgb(245 175 175 / .14), transparent 70%);
++        --gradasi-panel: linear-gradient(165deg, #ffe6e6 0%, var(--color-pink) 45%, #f8baba 100%);
++        --gradasi-aksen: linear-gradient(120deg, #ffe9ec 0%, var(--color-pink) 40%, #f59fb0 100%);
+     }
+ 
+-    /* Panel merah muda: dari merah muda terang ke merah muda tua */
+-    .bg-pink { background-image: linear-gradient(165deg, #ffe6e6 0%, var(--color-pink) 45%, #f8baba 100%); }
++    body { background: var(--gradasi-cahaya), var(--gradasi-utama); background-color: var(--color-navy); }
++
++    .bg-pink { background-image: var(--gradasi-panel); }
+     .bg-rose { background-image: linear-gradient(165deg, #f9c3c3, var(--color-rose)); }
+ 
+@@ -157,12 +177,72 @@ @layer components {
+     }
+ 
+-    /* Foto hero diberi bayangan gelap tipis di tepi bawah supaya tombol lebih menonjol */
+-    .judul-hero ~ div::after {
+-        content: '';
++}
++
++/*
++ * Hero: judul besar dengan foto makanan bertumpuk.
++ * Urutan lapisan dari belakang: foto meja pudar, dekorasi transparan,
++ * makanan jauh, makanan samping, piring utama, judul, lalu satu makanan di depan judul.
++ */
++@layer components {
++    .hero { isolation: isolate; background: radial-gradient(42rem 30rem at 50% 42%, rgb(253 207 207 / .2), transparent 70%); }
++
++    .hero-latar {
+         position: absolute;
+         inset: 0;
+-        pointer-events: none;
+-        background: linear-gradient(180deg, transparent 60%, rgb(17 9 131 / .35));
+-        clip-path: polygon(1.75rem 0, 100% 0, 100% calc(100% - 1.75rem), calc(100% - 1.75rem) 100%, 0 100%, 0 1.75rem);
++        z-index: -2;
++        width: 100%;
++        height: 100%;
++        object-fit: cover;
++        opacity: .16;
++        mix-blend-mode: luminosity;
++        -webkit-mask: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 85%);
++        mask: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 85%);
++    }
++
++    .hero-bulat { position: absolute; z-index: -1; border-radius: 9999px; filter: blur(3.5rem); pointer-events: none; }
++    .hero-bulat-1 { width: 26rem; height: 26rem; left: -6rem; top: 4rem; background: rgb(245 159 176 / .35); }
++    .hero-bulat-2 { width: 22rem; height: 22rem; right: -4rem; bottom: -2rem; background: rgb(120 80 255 / .45); }
++    .hero-cincin {
++        position: absolute; z-index: -1; pointer-events: none;
++        width: 34rem; height: 34rem; left: 50%; top: 52%; translate: -50% -50%;
++        border: 2px dashed rgb(253 207 207 / .35); border-radius: 9999px;
++    }
++
++    .hero-makanan { position: absolute; pointer-events: none; user-select: none; height: auto; }
++
++    /* Piring utama di belakang judul */
++    .hero-piring { z-index: 3; width: min(30rem, 62vw); left: 50%; top: 50%; translate: -12% -45%; opacity: .88; }
++    /* Makanan samping, sedikit transparan */
++    .hero-sup { z-index: 2; width: min(22rem, 40vw); left: -5rem; top: 6.5rem; opacity: .75; }
++    .hero-salad { z-index: 2; width: min(20rem, 38vw); right: -4rem; bottom: 1rem; opacity: .8; }
++    /* Makanan jauh, buram dan paling transparan */
++    .hero-minuman { z-index: 1; width: 9rem; right: 22%; top: 6rem; opacity: .38; }
++    /* Satu makanan di depan judul, menutup sedikit sudutnya */
++    .hero-kerang { z-index: 20; width: 7.5rem; left: calc(50% - 26rem); top: 9rem; rotate: -14deg; opacity: .97; }
++
++    /* Bayangan lembut, dan color grading yang sama dengan foto lain */
++    main .hero img.hero-makanan { filter: saturate(1.12) contrast(1.05) brightness(1.02) sepia(.06) drop-shadow(0 1.4rem 1.6rem rgb(5 0 60 / .45)); }
++    main .hero img.hero-minuman { filter: saturate(1.1) blur(3px); }
++
++    .hero-sapa {
++        display: inline-block; padding: .35rem 1.1rem; border-radius: 9999px;
++        background-image: var(--gradasi-aksen); color: var(--color-navy); font-weight: 700; letter-spacing: .06em;
++        box-shadow: 0 .5rem 1.5rem rgb(5 0 60 / .3);
++    }
++    .hero-deskripsi { text-shadow: 0 2px 12px rgb(5 0 60 / .8); }
++
++    /* HP: lebih sedikit makanan, posisinya digeser supaya judul tetap terbaca */
++    @media (max-width: 639px) {
++        .hero-piring { width: 20rem; opacity: .32; translate: -50% -50%; top: 46%; }
++        .hero-sup { width: 10rem; left: -3.5rem; top: 4.5rem; opacity: .8; }
++        .hero-salad { width: 10rem; right: -3rem; bottom: -1rem; }
++        .hero-kerang, .hero-minuman, .hero-cincin { display: none; }
++    }
++
++    /* Tablet: kerang dipindah supaya tidak menutup deskripsi */
++    @media (min-width: 640px) and (max-width: 1023px) {
++        .hero-piring { translate: -50% -48%; opacity: .5; }
++        .hero-kerang { left: 4%; top: 6.5rem; width: 6rem; }
++        .hero-salad { width: 15rem; bottom: -2.5rem; }
+     }
+ }
+````
+
+</details>
+
+**`resources/css/animasi.css`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -4,5 +4,5 @@
+  * dan layouts/app.blade.php. Semua animasi mati bila pengguna memilih "kurangi gerakan".
+  *
+- * Isi: animasi hero, muncul saat digulir, stok menipis berdenyut,
++ * Isi: animasi hero (makanan muncul lalu melayang), muncul saat digulir, stok menipis berdenyut,
+  * pita teks berjalan, perpindahan halaman, dan mangkuk berputar.
+  */
+@@ -12,5 +12,25 @@ @media (prefers-reduced-motion: no-preference) {
+     .judul-hero { animation: naik 1s cubic-bezier(.2, .7, .2, 1) both; }
+     img[fetchpriority='high'] { animation: masuk-foto 1.3s .15s cubic-bezier(.2, .7, .2, 1) both; }
+-    .judul-hero ~ div .btn-miring { animation: tempel 1s .7s cubic-bezier(.3, 1.4, .5, 1) backwards; }
++    .judul-hero ~ div .btn-miring { animation: tempel 1s .9s cubic-bezier(.3, 1.4, .5, 1) backwards; }
++    .judul-hero ~ div .btn { animation: naik .8s 1.05s cubic-bezier(.2, .7, .2, 1) backwards; }
++    .hero-sapa { animation: naik .7s cubic-bezier(.2, .7, .2, 1) backwards; }
++    .hero-deskripsi { animation: naik .9s .45s cubic-bezier(.2, .7, .2, 1) backwards; }
++
++    /* Makanan hero: muncul bergantian, lalu melayang pelan dengan irama berbeda-beda */
++    .hero-makanan {
++        animation:
++            masuk-makanan 1.1s var(--masuk, 0s) cubic-bezier(.2, .9, .3, 1.2) backwards,
++            melayang var(--irama, 7s) calc(var(--masuk, 0s) + 1.1s) ease-in-out infinite alternate;
++    }
++    .hero-piring { --masuk: .25s; --irama: 8s; }
++    .hero-sup { --masuk: .45s; --irama: 6.5s; }
++    .hero-salad { --masuk: .6s; --irama: 7.5s; }
++    .hero-kerang { --masuk: .85s; --irama: 5.5s; }
++    .hero-minuman { --masuk: .1s; --irama: 9s; }
++
++    /* Dekorasi transparan bergerak sangat pelan */
++    .hero-bulat-1 { animation: hanyut 14s ease-in-out infinite alternate; }
++    .hero-bulat-2 { animation: hanyut 17s ease-in-out infinite alternate-reverse; }
++    .hero-cincin { animation: putar 60s linear infinite; }
+ 
+     /* 2. Muncul saat digulir. Kelas .anim dan .muncul dipasang oleh animasi.js */
+@@ -62,4 +82,21 @@ @keyframes muncul-halaman {
+ }
+ 
++@keyframes masuk-makanan {
++    from { opacity: 0; scale: .7; }
++}
++
++@keyframes melayang {
++    from { transform: translateY(-.6rem) rotate(-2deg); }
++    to { transform: translateY(.8rem) rotate(2.5deg); }
++}
++
++@keyframes hanyut {
++    to { transform: translate(3rem, 2rem) scale(1.1); }
++}
++
++@keyframes putar {
++    to { rotate: 360deg; }
++}
++
+ @keyframes naik {
+     from { opacity: 0; translate: 0 3rem; }
+````
+
+</details>
+
+**`resources/views/home.blade.php`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -5,23 +5,35 @@
+ @section('content')
+ 
+-{{-- 1. Hero --}}
+-<section class="relative pt-24 sm:pt-20">
+-    <h1 class="judul-hero relative z-10 whitespace-nowrap text-center">KantinHemat.</h1>
+-
+-    <div class="relative mx-4 -mt-[6vw] sm:mx-10">
+-        <img
+-            src="{{ asset('images/hero/hero-1920.webp') }}"
+-            srcset="{{ asset('images/hero/hero-960.webp') }} 960w, {{ asset('images/hero/hero-1920.webp') }} 1920w"
+-            sizes="(min-width: 640px) calc(100vw - 5rem), 100vw"
+-            alt="Meja penuh hidangan dilihat dari atas: mi kuah, lumpia, salad, dan nasi"
+-            width="1920" height="1080" fetchpriority="high"
+-            class="potong aspect-4/5 w-full object-cover sm:aspect-video"
+-        >
+-        <a href="{{ route('makanan.index') }}" class="btn-miring absolute -bottom-6 right-6 z-10 sm:right-[8%]">Lihat makanan</a>
++{{-- 1. Hero: judul besar dengan foto makanan bertumpuk, semua dari foto hero --}}
++<section class="hero relative overflow-hidden px-5 pb-24 pt-36 sm:min-h-[46rem] sm:pb-28 sm:pt-44 lg:min-h-[48rem]">
++    <img
++        src="{{ asset('images/hero/hero-1920.webp') }}"
++        srcset="{{ asset('images/hero/hero-960.webp') }} 960w, {{ asset('images/hero/hero-1920.webp') }} 1920w"
++        sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" class="hero-latar"
++    >
++
++    <span class="hero-bulat hero-bulat-1" aria-hidden="true"></span>
++    <span class="hero-bulat hero-bulat-2" aria-hidden="true"></span>
++    <span class="hero-cincin" aria-hidden="true"></span>
++
++    <img src="{{ asset('images/hero/melayang-minuman.webp') }}" alt="" width="380" height="380" class="hero-makanan hero-minuman">
++    <img src="{{ asset('images/hero/melayang-sup.webp') }}" alt="" width="720" height="720" class="hero-makanan hero-sup">
++    <img src="{{ asset('images/hero/melayang-salad.webp') }}" alt="" width="640" height="640" class="hero-makanan hero-salad">
++    <img src="{{ asset('images/hero/melayang-piring.webp') }}" alt="" width="900" height="900" class="hero-makanan hero-piring">
++    <img src="{{ asset('images/hero/melayang-kerang.webp') }}" alt="" width="440" height="599" class="hero-makanan hero-kerang">
++
++    <div class="relative z-10 mx-auto max-w-6xl text-center">
++        <p class="hero-sapa">Makanan layak, harga diskon</p>
++        <h1 class="judul-hero mt-7">Makan Enak,<br>Hemat Setiap Hari!</h1>
++        <p class="hero-deskripsi mx-auto mt-8 max-w-xl text-xl">Temukan makanan layak konsumsi dari kantin dan warung sekitar kampus dengan harga diskon. Pesan lebih mudah melalui KantinHemat.</p>
++        <div class="mt-11 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
++            <a href="{{ route('makanan.index') }}" class="btn-miring">Jelajahi menu</a>
++            <a href="{{ auth()->check() ? route('makanan.index') : route('register') }}" class="btn">Mulai pesan</a>
++        </div>
+     </div>
+ </section>
+ 
+ {{-- Teks berjalan --}}
+-<div class="overflow-hidden pb-6 pt-20 sm:pt-24">
++<div class="overflow-hidden pb-6 pt-2 sm:pt-4">
+ <div class="pita -mx-[5%] -rotate-2 bg-pink py-3 text-navy" role="note" aria-label="Makanan layak konsumsi, harga diskon, ambil di tempat, kurangi makanan terbuang">
+     <div class="pita-isi flex w-max" aria-hidden="true">
+@@ -68,6 +80,7 @@ class="absolute -right-24 bottom-6 w-48 drop-shadow-[14px_14px_0_rgb(0_0_40/.45)
+         </div>
+ 
+-        <a href="{{ route('makanan.index') }}" class="btn-miring absolute -bottom-7 left-1/2 -ml-32 w-64">Semua makanan</a>
+     </section>
++    {{-- Tombol di luar panel, karena panel berlekuk memotong apa pun yang keluar dari tepinya --}}
++    <div class="relative z-10 -mt-7 text-center"><a href="{{ route('makanan.index') }}" class="btn-miring w-64">Semua makanan</a></div>
+ @endif
+ 
+@@ -79,5 +92,5 @@ class="absolute -right-24 bottom-6 w-48 drop-shadow-[14px_14px_0_rgb(0_0_40/.45)
+             @foreach ($kategoris as $kategori)
+                 <li>
+-                    <a href="{{ route('makanan.index', ['kategori_id' => $kategori->id]) }}" class="decoration-2 underline-offset-8 transition-colors hover:text-pink hover:underline">
++                    <a href="{{ route('makanan.index', ['kategori_id' => $kategori->id]) }}" class="font-script tracking-normal decoration-2 underline-offset-8 transition-colors hover:text-pink hover:underline">
+                         {{ $kategori->nama_kategori }}<sup class="ml-1 text-lg">{{ $kategori->makanans_count }}</sup>
+                     </a>
+````
+
+</details>
+
+**`resources/views/layouts/footer.blade.php`** (ubah sebagian)
+
+<details><summary>Lihat kode</summary>
+
+````diff
+@@ -20,5 +20,5 @@
+                 <a href="{{ route('home') }}#cara-pesan" class="hover:underline">Cara pesan</a>
+             </nav>
+-            <p class="font-script text-[17vw] leading-none sm:text-[15vw] tracking-normal lg:text-[8.6vw]" aria-hidden="true">KantinHemat.</p>
++            <p class="font-script text-[12.5vw] leading-none tracking-normal sm:text-[11.5vw] lg:text-[6.6vw]" aria-hidden="true">KantinHemat.</p>
+         </div>
+     </div>
+````
+
+</details>
+
+#### Kode font Arsenica dan judul tanpa gradasi (Langkah 2)
+
+File baru: `public/fonts/bagnard/Bagnard.woff2`, `public/fonts/bagnard/OFL.txt`, dan `public/fonts/arsenica/README.md`. Folder `public/fonts/keep-on-truckin/` dihapus. File `ArsenicaTrial-Extrabold.ttf` disalin manual, tidak ada di GitHub.
+
+<details><summary>Lihat kode</summary>
+
+````diff
+diff --git a/.gitignore b/.gitignore
+index 7be55e2..001d0ff 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -25,3 +25,7 @@ _ide_helper.php
+ Homestead.json
+ Homestead.yaml
+ Thumbs.db
++
++# Font Arsenica: lisensinya melarang file font disebarkan. Lihat public/fonts/arsenica/README.md
++/public/fonts/arsenica/*.ttf
++/public/fonts/arsenica/*.otf
+diff --git a/resources/css/app.css b/resources/css/app.css
+index da4b1c0..3a70862 100644
+--- a/resources/css/app.css
++++ b/resources/css/app.css
+@@ -1,17 +1,30 @@
+-@import '@fontsource/damion/latin-400.css';
+ @import '@fontsource-variable/alegreya/wght.css';
+ @import 'tailwindcss';
+ 
+ @source '../../storage/framework/views/*.php';
+ 
+ /*
+- * Font judul: Keep on Truckin' FW (c) 2003 Brain Eaters Font Co./Brad O. Nelson.
+- * Gratis untuk proyek pribadi dan non-komersial, boleh disebarkan asal PDF Read Me ikut disertakan.
+- * File dan lisensinya ada di public/fonts/keep-on-truckin/. Jangan dipakai untuk usaha berbayar.
++ * Font judul: Arsenica Trial Extrabold.
++ * Font: Arsenica Family by Zetafonts - http://www.zetafonts.com/collection/6238
++ * Lisensi non-komersial dengan kredit, dan file font tidak boleh disebarkan,
++ * jadi file .ttf tidak ada di GitHub. Cara memasangnya: public/fonts/arsenica/README.md
++ *
++ * Versi Trial tidak punya angka. Karena itu font ini hanya dipakai untuk huruf dan tanda baca
++ * (unicode-range di bawah tidak memuat 0-9 dan %), dan angka otomatis memakai Bagnard.
+  */
+ @font-face {
+-    font-family: 'Keep on Truckin';
+-    src: url('/fonts/keep-on-truckin/KeeponTruckin.ttf') format('truetype');
++    font-family: 'Arsenica';
++    src: url('/fonts/arsenica/ArsenicaTrial-Extrabold.ttf') format('truetype');
++    font-weight: normal;
++    font-style: normal;
++    font-display: swap;
++    unicode-range: U+0020-0024, U+0026-002F, U+003A-007E, U+00A0-00FF, U+2010-2027;
++}
++
++/* Bagnard (c) 2015 Sebastien Sanfilippo, SIL Open Font License. Untuk angka, harga, dan cadangan judul. */
++@font-face {
++    font-family: 'Bagnard';
++    src: url('/fonts/bagnard/Bagnard.woff2') format('woff2');
+     font-weight: normal;
+     font-style: normal;
+     font-display: swap;
+@@ -34,9 +47,12 @@ @theme {
+     --default-font-family: var(--font-serif);
+ }
+ 
+-/* Judul, harga, dan logo memakai Keep on Truckin. Damion hanya cadangan bila file font gagal dimuat. */
++/* Judul dan logo memakai Arsenica, angka dan harga memakai Bagnard.
++ * Blok ini menimpa --font-script di @theme pertama (baris Damion di sana sengaja dibiarkan
++ * agar tidak bentrok dengan cabang harga-diskon). */
+ @theme {
+-    --font-script: 'Keep on Truckin', 'Damion', 'Brush Script MT', cursive;
++    --font-script: 'Arsenica', 'Bagnard', Georgia, serif;
++    --font-angka: 'Bagnard', Georgia, serif;
+ }
+ 
+ @layer base {
+@@ -52,7 +68,7 @@ @layer base {
+ @layer components {
+     .judul { @apply font-script leading-none tracking-normal; font-size: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem); }
+     .judul-kecil { @apply font-script leading-none tracking-normal text-3xl; }
+-    .harga { @apply font-script tracking-normal text-2xl leading-none; }
++    .harga { @apply font-angka tracking-normal text-2xl leading-none; }
+ 
+     /* Tombol miring khas referensi */
+     .btn-miring {
+@@ -143,22 +159,6 @@ @layer components {
+     /* Panel putih dengan sedikit rona merah muda di bawah */
+     [data-tone='light'].bg-white, [data-tone='light'] > .bg-white { background-image: linear-gradient(180deg, #fff 55%, #fff4f4); }
+ 
+-    /* Judul hero bergradasi merah muda ke putih */
+-    .judul-hero {
+-        background-image: linear-gradient(180deg, #fff3f3 10%, var(--color-pink) 55%, #f39fa6 95%);
+-        -webkit-background-clip: text;
+-        background-clip: text;
+-        color: transparent;
+-    }
+-
+-    /* Judul di atas latar biru tua: putih ke merah muda */
+-    .judul:not([data-tone='light'] .judul, footer .judul) {
+-        background-image: linear-gradient(180deg, #fff, #ffd9d9);
+-        -webkit-background-clip: text;
+-        background-clip: text;
+-        color: transparent;
+-    }
+-
+     /* Tombol biru bergradasi */
+     .btn { background-image: linear-gradient(135deg, #2a1cc4, var(--color-navy) 65%); }
+     .btn:hover { background-image: none; }
+diff --git a/resources/views/layouts/footer.blade.php b/resources/views/layouts/footer.blade.php
+index def6ee9..a763aaa 100644
+--- a/resources/views/layouts/footer.blade.php
++++ b/resources/views/layouts/footer.blade.php
+@@ -23,5 +23,6 @@
+         </div>
+     </div>
+ 
+-    <p class="bg-rose px-5 py-2.5 text-base sm:px-16">&copy; {{ now()->year }} KantinHemat. Proyek mahasiswa, dibuat untuk tugas kuliah.</p>
++    <p class="bg-rose px-5 py-2.5 text-base sm:px-16">&copy; {{ now()->year }} KantinHemat. Proyek mahasiswa, dibuat untuk tugas kuliah.
++        <span class="block sm:inline">Font: Arsenica Family by <a href="http://www.zetafonts.com/collection/6238" class="underline underline-offset-2">Zetafonts</a>.</span></p>
+ </footer>
 ````
 
 </details>
