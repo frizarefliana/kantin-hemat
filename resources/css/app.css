@@ -4,6 +4,13 @@
 
 @source '../../storage/framework/views/*.php';
 
+/* Ukuran huruf. Tulisan kecil sengaja dibuat sedikit lebih besar dari bawaan Tailwind supaya mudah dibaca di HP. */
+@theme {
+    --text-sm: 1rem;
+    --text-base: 1.125rem;
+    --text-lg: 1.25rem;
+}
+
 /* Warna diambil dari referensi Wix wh-1155 */
 @theme {
     --color-navy: #110983;
@@ -93,6 +100,71 @@
     dialog.laci[open] { animation: geser .35s ease-out; }
 
     .pesan { @apply fixed bottom-6 left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 bg-white px-6 py-4 text-navy shadow-[0_0_0_2px_var(--color-navy)]; animation: hilang .5s 6s forwards; }
+}
+
+/*
+ * Gradasi warna dan color grading foto.
+ * Warnanya tetap dari referensi Wix, hanya diberi kedalaman.
+ */
+@layer components {
+    /* Latar biru tua dengan cahaya ungu lembut di beberapa titik */
+    body {
+        background-image:
+            radial-gradient(60rem 40rem at 10% 0%, rgb(66 45 214 / .55), transparent 70%),
+            radial-gradient(50rem 50rem at 100% 35%, rgb(52 32 190 / .4), transparent 70%),
+            radial-gradient(60rem 45rem at 0% 75%, rgb(66 45 214 / .35), transparent 70%);
+        background-color: var(--color-navy);
+    }
+
+    /* Panel merah muda: dari merah muda terang ke merah muda tua */
+    .bg-pink { background-image: linear-gradient(165deg, #ffe6e6 0%, var(--color-pink) 45%, #f8baba 100%); }
+    .bg-rose { background-image: linear-gradient(165deg, #f9c3c3, var(--color-rose)); }
+
+    /* Panel putih dengan sedikit rona merah muda di bawah */
+    [data-tone='light'].bg-white, [data-tone='light'] > .bg-white { background-image: linear-gradient(180deg, #fff 55%, #fff4f4); }
+
+    /* Judul hero bergradasi merah muda ke putih */
+    .judul-hero {
+        background-image: linear-gradient(180deg, #fff3f3 10%, var(--color-pink) 55%, #f39fa6 95%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* Judul di atas latar biru tua: putih ke merah muda */
+    .judul:not([data-tone='light'] .judul, footer .judul) {
+        background-image: linear-gradient(180deg, #fff, #ffd9d9);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* Tombol biru bergradasi */
+    .btn { background-image: linear-gradient(135deg, #2a1cc4, var(--color-navy) 65%); }
+    .btn:hover { background-image: none; }
+    .btn-miring { box-shadow: 6px 6px 0 rgb(0 0 40 / .35); }
+    .btn-miring:hover { background-image: linear-gradient(135deg, #ffd6d6, var(--color-rose)); }
+
+    /* Color grading foto makanan: sedikit lebih hangat dan hidup, tanpa mengubah warna aslinya.
+       Gambar QRIS dikecualikan supaya tetap mudah dipindai. */
+    main img:is([src*='/images/'], [src*='/storage/']):not([src*='/qris/']),
+    .galeri img {
+        filter: saturate(1.12) contrast(1.05) brightness(1.02) sepia(.06);
+    }
+    /* Mangkuk melayang tetap memakai bayangan aslinya */
+    main img[src*='/hero/mangkuk'] {
+        filter: saturate(1.12) contrast(1.05) brightness(1.02) sepia(.06) drop-shadow(14px 14px 0 rgb(0 0 40 / .45));
+    }
+
+    /* Foto hero diberi bayangan gelap tipis di tepi bawah supaya tombol lebih menonjol */
+    .judul-hero ~ div::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(180deg, transparent 60%, rgb(17 9 131 / .35));
+        clip-path: polygon(1.75rem 0, 100% 0, 100% calc(100% - 1.75rem), calc(100% - 1.75rem) 100%, 0 100%, 0 1.75rem);
+    }
 }
 
 @keyframes geser { from { translate: 100% 0; } }
