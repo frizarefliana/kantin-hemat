@@ -2,6 +2,9 @@
  * Animasi KantinHemat
  * Dipisah dari app.css supaya mudah dimatikan: hapus file ini dan animasi.js dari vite.config.js
  * dan layouts/app.blade.php. Semua animasi mati bila pengguna memilih "kurangi gerakan".
+ *
+ * Isi: animasi hero, muncul saat digulir, stok menipis berdenyut,
+ * pita teks berjalan, perpindahan halaman, dan mangkuk berputar.
  */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -23,8 +26,39 @@
     .anim-siap .galeri .anim { translate: 3rem 0; }
     .anim-siap .galeri .anim.muncul { translate: 0 0; }
 
+    /* Stok tinggal 3 atau kurang: berdenyut pelan supaya cepat terlihat */
+    .stok-menipis { display: inline-block; animation: denyut 1.4s ease-in-out infinite; }
+
+    /* Pita teks berjalan di homepage. Berhenti saat disentuh kursor. */
+    .pita-isi { animation: jalan 32s linear infinite; }
+    .pita:hover .pita-isi { animation-play-state: paused; }
+
+    /* Perpindahan halaman memudar halus. Dinyalakan di <head> layouts/app.blade.php. */
+    ::view-transition-old(root) { animation: .22s ease-in both pudar; }
+    ::view-transition-new(root) { animation: .38s ease-out both muncul-halaman; }
+
     /* 3. Mangkuk ikut berputar pelan saat digulir, seperti makanan melayang di referensi Wix */
     img[src*='/hero/mangkuk'] { will-change: rotate, translate; }
+}
+
+/* Berlaku juga tanpa animasi */
+.stok-menipis { font-weight: 700; }
+.pita { overflow: hidden; }
+
+@keyframes denyut {
+    50% { scale: 1.1; opacity: .65; }
+}
+
+@keyframes jalan {
+    to { translate: -50% 0; }
+}
+
+@keyframes pudar {
+    to { opacity: 0; }
+}
+
+@keyframes muncul-halaman {
+    from { opacity: 0; translate: 0 1rem; }
 }
 
 @keyframes naik {
@@ -32,7 +66,7 @@
 }
 
 @keyframes masuk-foto {
-    from { opacity: 0; scale: 1.06; }
+    from { opacity: 0; scale: .96; }
 }
 
 @keyframes tempel {

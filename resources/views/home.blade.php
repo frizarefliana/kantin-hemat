@@ -21,6 +21,24 @@
     </div>
 </section>
 
+{{-- Teks berjalan --}}
+<div class="overflow-hidden pb-6 pt-20 sm:pt-24">
+<div class="pita -mx-[5%] -rotate-2 bg-pink py-3 text-navy" role="note" aria-label="Makanan layak konsumsi, harga diskon, ambil di tempat, kurangi makanan terbuang">
+    <div class="pita-isi flex w-max" aria-hidden="true">
+        @foreach (range(1, 2) as $salinan)
+            <p class="flex shrink-0 items-center">
+                @foreach (range(1, 2) as $ulang)
+                    @foreach (['Makanan layak konsumsi', 'Harga diskon', 'Ambil di tempat', 'Kurangi makanan terbuang'] as $kata)
+                        <span class="whitespace-nowrap px-6 font-script text-3xl tracking-normal sm:text-4xl">{{ $kata }}</span>
+                        <span class="text-xl">&#10022;</span>
+                    @endforeach
+                @endforeach
+            </p>
+        @endforeach
+    </div>
+</div>
+</div>
+
 {{-- 2. Tentang --}}
 <section class="relative overflow-x-clip px-5 py-36 sm:py-44">
     <img src="{{ asset('images/hero/mangkuk-1.webp') }}" alt="" width="760" height="760" loading="lazy"

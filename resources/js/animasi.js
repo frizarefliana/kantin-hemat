@@ -54,3 +54,13 @@ if (!diam && 'IntersectionObserver' in window) {
         gerak();
     }
 }
+
+// Kadang browser membatalkan efek pudar, misalnya saat halaman baru tampil sangat cepat.
+// Halaman tetap berpindah biasa, jadi pembatalan itu tidak perlu dilaporkan sebagai error.
+const abaikan = (e) => {
+    const vt = e.viewTransition;
+    if (!vt) return;
+    [vt.ready, vt.finished, vt.updateCallbackDone].forEach((janji) => janji?.catch(() => {}));
+};
+addEventListener('pageswap', abaikan);
+addEventListener('pagereveal', abaikan);
