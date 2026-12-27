@@ -42,6 +42,7 @@
     --color-navy: #110983;
     --color-pink: #fdcfcf;
     --color-rose: #f5afaf;
+    --color-diskon: #c4121f;
     --font-script: 'Damion', 'Brush Script MT', cursive;
     --font-serif: 'Alegreya Variable', Georgia, serif;
     --default-font-family: var(--font-serif);
@@ -252,4 +253,42 @@
     html { scroll-behavior: auto; }
     *, ::before, ::after { transition-duration: .01ms !important; }
     dialog.laci[open] { animation: none; }
+}
+
+/*
+ * Animasi label harga: garis coret tergambar di atas harga asli,
+ * lalu harga diskon dan persen hemat muncul.
+ * Di kartu makanan, animasi berjalan saat kartu muncul (kelas .anim dan .muncul dari animasi.js).
+ * Di halaman detail, animasi berjalan saat halaman dibuka.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .coret { position: relative; text-decoration: none; }
+    .coret::after {
+        content: '';
+        position: absolute;
+        inset-inline: -.15em;
+        top: 52%;
+        height: max(2px, .09em);
+        background: #000;
+        transform-origin: left;
+    }
+
+    .anim-siap .anim:not(.muncul) .coret::after { scale: 0 1; }
+    .anim-siap .anim:not(.muncul) :is(.harga-baru, .lencana-hemat) { opacity: 0; }
+
+    .anim-siap .anim.muncul .coret::after { animation: gores .55s calc(var(--tunda, 0ms) + .4s) cubic-bezier(.6, 0, .2, 1) backwards; }
+    .anim-siap .anim.muncul .harga-baru { animation: letup .6s calc(var(--tunda, 0ms) + .85s) cubic-bezier(.3, 1.6, .5, 1) backwards; }
+    .anim-siap .anim.muncul .lencana-hemat { animation: letup .5s calc(var(--tunda, 0ms) + 1.15s) cubic-bezier(.3, 1.6, .5, 1) backwards; }
+
+    .label-harga-besar .coret::after { animation: gores .6s .5s cubic-bezier(.6, 0, .2, 1) backwards; }
+    .label-harga-besar .harga-baru { animation: letup .65s 1s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+    .label-harga-besar .lencana-hemat { animation: letup .5s 1.3s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+}
+
+@keyframes gores {
+    from { scale: 0 1; }
+}
+
+@keyframes letup {
+    from { opacity: 0; scale: .5; }
 }

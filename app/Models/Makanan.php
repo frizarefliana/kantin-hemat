@@ -44,6 +44,14 @@ class Makanan extends Model
         return $this->belongsTo(Toko::class);
     }
 
+    // Potongan harga dalam persen, dibulatkan ke bawah supaya tidak melebihkan.
+    public function getPersenDiskonAttribute(): int
+    {
+        return $this->harga_asli > 0
+            ? (int) floor(($this->harga_asli - $this->harga_diskon) / $this->harga_asli * 100)
+            : 0;
+    }
+
     // Benar bila jam sekarang sudah melewati batas pengambilan hari ini.
     public function lewatBatasAmbil(): bool
     {

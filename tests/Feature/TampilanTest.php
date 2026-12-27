@@ -53,4 +53,18 @@ class TampilanTest extends TestCase
             $this->get($url)->assertOk();
         }
     }
+
+    public function test_harga_asli_dicoret_dan_harga_diskon_terlihat(): void
+    {
+        $this->seed();
+        $makanan = Makanan::where('nama_makanan', 'Nasi Ayam Bakar')->first(); // 22.000 menjadi 14.000
+
+        foreach (['/', '/makanan?q=Nasi+Ayam+Bakar', "/makanan/{$makanan->id}"] as $url) {
+            $this->get($url)->assertSeeInOrder(['<s ', 'Rp22.000</s>', 'text-diskon', 'Rp14.000', 'Hemat 36%'], false);
+        }
+
+        // Tanpa potongan harga, tidak ada harga yang dicoret.
+        $makanan->update(['harga_diskon' => 22000]);
+        $this->get("/makanan/{$makanan->id}")->assertDontSee('</s>', false)->assertDontSee('Hemat 0%');
+    }
 }

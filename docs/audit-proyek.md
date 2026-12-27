@@ -15,7 +15,7 @@ Sifat audit: hanya membaca. Tidak ada kode di repository yang diubah. Semua peng
 | Makanan | Elsa | Berfungsi, tetapi belum punya automated test |
 | Kategori | Elsa | Baru tabel, model, dan seeder. CRUD belum ada |
 | Pesanan | Asmara | Baru dokumen rencana. Kode belum ada |
-| Frontend sesuai Wix | Rara | Belum ada branch atau commit |
+| Frontend sesuai Wix | Asmara | Belum ada branch atau commit |
 | API | - | Belum ada |
 | Dashboard mahasiswa | - | Belum ada |
 | Dashboard penjual | - | Baru halaman "Toko saya" dan "Makanan saya" |
@@ -103,7 +103,7 @@ pesanans              BELUM ADA
 ## 8. Risiko integrasi
 
 1. **File bersama.** `layouts/app.blade.php`, `routes/web.php`, `app.css`, dan `Toko.php` sudah pernah diubah lebih dari satu orang atau akan segera begitu.
-2. **Rara dan Elsa** akan sama-sama menyentuh `makanan/index` dan `makanan/show`.
+2. **Asmara dan Elsa** akan sama-sama menyentuh `makanan/index` dan `makanan/show`.
 3. **Asmara bergantung pada Elsa** karena tombol pesan ada di detail makanan dan stok ada di tabel makanan.
 4. **Tema visual berubah total.** Tema sekarang krem dan merah dengan Anton, sedangkan Wix biru tua dan merah muda dengan font script.
 
