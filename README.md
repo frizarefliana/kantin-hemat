@@ -20,7 +20,25 @@ npm run build
 php artisan serve
 ```
 
-Di Windows PowerShell, ganti `cp` dengan `copy` dan `touch database/database.sqlite` dengan `ni database/database.sqlite`.
+### Instalasi menggunakan Terminal Laragon (CMD Windows)
+
+Jika menggunakan Terminal Laragon dengan CMD, jalankan:
+
+```cmd
+composer install
+npm install
+copy .env.example .env
+php artisan key:generate
+if not exist database\database.sqlite type nul > database\database.sqlite
+php artisan migrate --seed
+php artisan storage:link
+npm run build
+php artisan serve
+```
+
+Jika sudah memiliki file `.env`, jangan menimpanya dengan `.env.example`.
+
+Untuk Windows PowerShell, gunakan `Copy-Item` sebagai pengganti `cp` dan `New-Item` sebagai pengganti `touch` apabila file belum tersedia.
 
 Buka http://localhost:8000. Saat mengubah tampilan, jalankan juga `npm run dev` di terminal kedua.
 
@@ -45,6 +63,15 @@ Tambahkan atau ubah dua baris ini supaya tanggal dan pesan error berbahasa Indon
 APP_LOCALE=id
 APP_TIMEZONE=Asia/Jakarta
 ```
+## Font Arsenica (opsional)
+
+Font Arsenica tidak disertakan dalam repository. Jika memiliki file font tersebut dengan izin penggunaan yang sesuai, letakkan file `ArsenicaTrial-Extrabold.ttf` di folder:
+
+`public/fonts/arsenica/`
+
+Jika font Arsenica tidak tersedia, website tetap dapat berjalan menggunakan font cadangan Bagnard.
+
+Jangan memasukkan file font Arsenica ke repository GitHub.
 
 ## Akun contoh
 
