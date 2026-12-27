@@ -23,6 +23,8 @@ return [
     'numeric' => ':Attribute harus berupa angka.',
     'regex' => 'Format :attribute tidak sesuai.',
     'required' => ':Attribute wajib diisi.',
+    'enum' => ':Attribute yang dipilih tidak tersedia.',
+    'required_if' => ':Attribute wajib diisi.',
     'string' => ':Attribute harus berupa teks.',
     'unique' => ':Attribute sudah dipakai.',
     'uploaded' => ':Attribute gagal diunggah. Pastikan ukurannya tidak lebih dari 2 MB.',
@@ -49,5 +51,8 @@ return [
         'jumlah' => 'jumlah',
         'token' => 'token pesanan',
         'status' => 'status',
+        'metode_bayar' => 'metode pembayaran',
+        'uang_diterima' => 'uang yang diterima',
+        'qris' => 'gambar QRIS',
     ],
 ];

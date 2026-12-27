@@ -46,12 +46,12 @@ class PesananTest extends TestCase
     private function pesan(int|string $jumlah = 2, array $data = [])
     {
         return $this->actingAs($this->mahasiswa)
-            ->post("/makanan/{$this->makanan->id}/pesan", $data + ['jumlah' => $jumlah, 'token' => (string) Str::uuid()]);
+            ->post("/makanan/{$this->makanan->id}/pesan", $data + ['jumlah' => $jumlah, 'token' => (string) Str::uuid(), 'metode_bayar' => 'tunai']);
     }
 
-    private function ubah(Pesanan $pesanan, string $status, ?User $oleh = null)
+    private function ubah(Pesanan $pesanan, string $status, ?User $oleh = null, array $bayar = [])
     {
-        return $this->actingAs($oleh ?? $this->penjual)->patch("/pesanan-masuk/{$pesanan->id}", ['status' => $status]);
+        return $this->actingAs($oleh ?? $this->penjual)->patch("/pesanan-masuk/{$pesanan->id}", $bayar + ['status' => $status, 'metode_bayar' => 'tunai', 'uang_diterima' => 100000]);
     }
 
     private function stok(): int

@@ -12,6 +12,14 @@
 
     @include('pesanan._rincian')
 
+    @if ($pesanan->status->value === 'siap_diambil' && $pesanan->metode_bayar->value === 'qris')
+        <div class="mt-8 border-t border-navy/30 pt-6">
+            <h2 class="judul-kecil">Bayar dengan QRIS</h2>
+            <p class="mt-3">Pindai di kios dan tunjukkan bukti bayarnya. Penjual yang menandai pesanan selesai.</p>
+            <x-qris :pesanan="$pesanan" class="mt-5" />
+        </div>
+    @endif
+
     <div class="mt-8 border-t border-navy/30 pt-6">
         <h2 class="judul-kecil">Ambil di</h2>
         <p class="mt-3"><strong>{{ $pesanan->makanan->toko->nama_toko }}</strong><br>{{ $pesanan->makanan->toko->alamat }}<br>{{ $pesanan->makanan->toko->kontak }}</p>

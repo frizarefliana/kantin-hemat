@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\MetodeBayar;
 use App\Enums\StatusPesanan;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +20,9 @@ class Pesanan extends Model
         'total_harga',
         'status',
         'waktu_ambil',
+        'metode_bayar',
+        'uang_diterima',
+        'dibayar_pada',
     ];
 
     protected $casts = [
@@ -27,6 +31,9 @@ class Pesanan extends Model
         'total_harga' => 'decimal:2',
         'status' => StatusPesanan::class,
         'waktu_ambil' => 'datetime',
+        'metode_bayar' => MetodeBayar::class,
+        'uang_diterima' => 'decimal:2',
+        'dibayar_pada' => 'datetime',
     ];
 
     public function user()
@@ -48,6 +55,11 @@ class Pesanan extends Model
     public function scopeUntukToko(Builder $query, Toko $toko): void
     {
         $query->whereHas('makanan', fn ($makanan) => $makanan->where('toko_id', $toko->id));
+    }
+
+    public function getKembalianAttribute(): float
+    {
+        return max(0, (float) $this->uang_diterima - (float) $this->total_harga);
     }
 
     public function getNomorAttribute(): string

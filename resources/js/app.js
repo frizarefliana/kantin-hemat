@@ -1,3 +1,5 @@
+import qrcode from 'qrcode-generator';
+
 // Buka dan tutup dialog: data-buka="id" dan data-tutup
 document.addEventListener('click', (e) => {
     const buka = e.target.closest('[data-buka]');
@@ -45,4 +47,26 @@ document.querySelectorAll('[data-pesan]').forEach((form) => {
         hitung();
     }));
     hitung();
+});
+
+// QR contoh digambar di browser, tanpa layanan luar.
+document.querySelectorAll('[data-qr]').forEach((el) => {
+    const qr = qrcode(0, 'M');
+    qr.addData(el.dataset.qr);
+    qr.make();
+    el.innerHTML = qr.createSvgTag({ scalable: true, margin: 8 });
+});
+
+// Form pembayaran: isian uang hanya untuk tunai, kembalian dihitung langsung.
+document.querySelectorAll('[data-bayar]').forEach((form) => {
+    const uang = form.querySelector('[name="uang_diterima"]');
+    const segarkan = () => {
+        const metode = form.querySelector('[name="metode_bayar"]:checked')?.value;
+        form.querySelectorAll('[data-untuk]').forEach((el) => { el.hidden = el.dataset.untuk !== metode; });
+        uang.disabled = metode !== 'tunai';
+        const kembali = Math.max(0, (Number(uang.value) || 0) - Number(form.dataset.tagihan));
+        form.querySelector('[data-kembalian]').textContent = 'Rp' + kembali.toLocaleString('id-ID');
+    };
+    form.addEventListener('input', segarkan);
+    segarkan();
 });

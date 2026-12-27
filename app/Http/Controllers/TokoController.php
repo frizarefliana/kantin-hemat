@@ -46,14 +46,20 @@ class TokoController extends Controller
             'kontak' => ['required', 'regex:/^[0-9+ -]{8,20}$/'],
             'jam_buka' => 'required|string|max:50',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'qris' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
-        unset($data['foto']);
+        unset($data['foto'], $data['qris']);
 
         $toko = $request->user()->toko()->withTrashed()->firstOrNew();
         $fotoLama = $toko->foto;
+        $qrisLama = $toko->qris;
 
         if ($request->hasFile('foto')) {
             $data['foto'] = $request->file('foto')->store('toko', 'public');
+        }
+
+        if ($request->hasFile('qris')) {
+            $data['qris'] = $request->file('qris')->store('qris', 'public');
         }
 
         $toko->fill($data);
@@ -63,6 +69,10 @@ class TokoController extends Controller
         // Foto lama baru dihapus setelah data tersimpan.
         if (isset($data['foto']) && $fotoLama) {
             Storage::disk('public')->delete($fotoLama);
+        }
+
+        if (isset($data['qris']) && $qrisLama) {
+            Storage::disk('public')->delete($qrisLama);
         }
 
         return redirect()->route('toko.saya')->with('ok', 'Profil toko disimpan.');
