@@ -23,5 +23,6 @@
         </div>
     </div>
 
-    <p class="bg-rose px-5 py-2.5 text-base sm:px-16">&copy; {{ now()->year }} KantinHemat. Proyek mahasiswa, dibuat untuk tugas kuliah.</p>
+    <p class="bg-rose px-5 py-2.5 text-base sm:px-16">&copy; {{ now()->year }} KantinHemat. Proyek mahasiswa, dibuat untuk tugas kuliah.
+        <span class="block sm:inline">Font: Arsenica Family by <a href="http://www.zetafonts.com/collection/6238" class="underline underline-offset-2">Zetafonts</a>.</span></p>
 </footer>

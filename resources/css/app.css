@@ -1,17 +1,30 @@
-@import '@fontsource/damion/latin-400.css';
 @import '@fontsource-variable/alegreya/wght.css';
 @import 'tailwindcss';
 
 @source '../../storage/framework/views/*.php';
 
 /*
- * Font judul: Keep on Truckin' FW (c) 2003 Brain Eaters Font Co./Brad O. Nelson.
- * Gratis untuk proyek pribadi dan non-komersial, boleh disebarkan asal PDF Read Me ikut disertakan.
- * File dan lisensinya ada di public/fonts/keep-on-truckin/. Jangan dipakai untuk usaha berbayar.
+ * Font judul: Arsenica Trial Extrabold.
+ * Font: Arsenica Family by Zetafonts - http://www.zetafonts.com/collection/6238
+ * Lisensi non-komersial dengan kredit, dan file font tidak boleh disebarkan,
+ * jadi file .ttf tidak ada di GitHub. Cara memasangnya: public/fonts/arsenica/README.md
+ *
+ * Versi Trial tidak punya angka. Karena itu font ini hanya dipakai untuk huruf dan tanda baca
+ * (unicode-range di bawah tidak memuat 0-9 dan %), dan angka otomatis memakai Bagnard.
  */
 @font-face {
-    font-family: 'Keep on Truckin';
-    src: url('/fonts/keep-on-truckin/KeeponTruckin.ttf') format('truetype');
+    font-family: 'Arsenica';
+    src: url('/fonts/arsenica/ArsenicaTrial-Extrabold.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0020-0024, U+0026-002F, U+003A-007E, U+00A0-00FF, U+2010-2027;
+}
+
+/* Bagnard (c) 2015 Sebastien Sanfilippo, SIL Open Font License. Untuk angka, harga, dan cadangan judul. */
+@font-face {
+    font-family: 'Bagnard';
+    src: url('/fonts/bagnard/Bagnard.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -34,9 +47,12 @@
     --default-font-family: var(--font-serif);
 }
 
-/* Judul, harga, dan logo memakai Keep on Truckin. Damion hanya cadangan bila file font gagal dimuat. */
+/* Judul dan logo memakai Arsenica, angka dan harga memakai Bagnard.
+ * Blok ini menimpa --font-script di @theme pertama (baris Damion di sana sengaja dibiarkan
+ * agar tidak bentrok dengan cabang harga-diskon). */
 @theme {
-    --font-script: 'Keep on Truckin', 'Damion', 'Brush Script MT', cursive;
+    --font-script: 'Arsenica', 'Bagnard', Georgia, serif;
+    --font-angka: 'Bagnard', Georgia, serif;
 }
 
 @layer base {
@@ -52,7 +68,7 @@
 @layer components {
     .judul { @apply font-script leading-none tracking-normal; font-size: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem); }
     .judul-kecil { @apply font-script leading-none tracking-normal text-3xl; }
-    .harga { @apply font-script tracking-normal text-2xl leading-none; }
+    .harga { @apply font-angka tracking-normal text-2xl leading-none; }
 
     /* Tombol miring khas referensi */
     .btn-miring {
@@ -142,22 +158,6 @@
 
     /* Panel putih dengan sedikit rona merah muda di bawah */
     [data-tone='light'].bg-white, [data-tone='light'] > .bg-white { background-image: linear-gradient(180deg, #fff 55%, #fff4f4); }
-
-    /* Judul hero bergradasi merah muda ke putih */
-    .judul-hero {
-        background-image: linear-gradient(180deg, #fff3f3 10%, var(--color-pink) 55%, #f39fa6 95%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
-
-    /* Judul di atas latar biru tua: putih ke merah muda */
-    .judul:not([data-tone='light'] .judul, footer .judul) {
-        background-image: linear-gradient(180deg, #fff, #ffd9d9);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
 
     /* Tombol biru bergradasi */
     .btn { background-image: linear-gradient(135deg, #2a1cc4, var(--color-navy) 65%); }
