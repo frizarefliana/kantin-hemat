@@ -25,3 +25,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Font Arsenica: lisensinya melarang file font disebarkan. Lihat public/fonts/arsenica/README.md
+/public/fonts/arsenica/*.ttf
+/public/fonts/arsenica/*.otf

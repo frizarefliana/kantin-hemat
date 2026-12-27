@@ -1,0 +1,111 @@
+/*
+ * Animasi KantinHemat
+ * Dipisah dari app.css supaya mudah dimatikan: hapus file ini dan animasi.js dari vite.config.js
+ * dan layouts/app.blade.php. Semua animasi mati bila pengguna memilih "kurangi gerakan".
+ *
+ * Isi: animasi hero (makanan muncul lalu melayang), muncul saat digulir, stok menipis berdenyut,
+ * pita teks berjalan, perpindahan halaman, dan mangkuk berputar.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* 1. Hero saat halaman dibuka */
+    .judul-hero { animation: naik 1s cubic-bezier(.2, .7, .2, 1) both; }
+    img[fetchpriority='high'] { animation: masuk-foto 1.3s .15s cubic-bezier(.2, .7, .2, 1) both; }
+    .judul-hero ~ div .btn-miring { animation: tempel 1s .9s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+    .judul-hero ~ div .btn { animation: naik .8s 1.05s cubic-bezier(.2, .7, .2, 1) backwards; }
+    .hero-sapa { animation: naik .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+    .hero-deskripsi { animation: naik .9s .45s cubic-bezier(.2, .7, .2, 1) backwards; }
+
+    /* Makanan hero: muncul bergantian, lalu melayang pelan dengan irama berbeda-beda */
+    .hero-makanan {
+        animation:
+            masuk-makanan 1.1s var(--masuk, 0s) cubic-bezier(.2, .9, .3, 1.2) backwards,
+            melayang var(--irama, 7s) calc(var(--masuk, 0s) + 1.1s) ease-in-out infinite alternate;
+    }
+    .hero-piring { --masuk: .25s; --irama: 8s; }
+    .hero-sup { --masuk: .45s; --irama: 6.5s; }
+    .hero-salad { --masuk: .6s; --irama: 7.5s; }
+    .hero-kerang { --masuk: .85s; --irama: 5.5s; }
+    .hero-minuman { --masuk: .1s; --irama: 9s; }
+
+    /* Dekorasi transparan bergerak sangat pelan */
+    .hero-bulat-1 { animation: hanyut 14s ease-in-out infinite alternate; }
+    .hero-bulat-2 { animation: hanyut 17s ease-in-out infinite alternate-reverse; }
+    .hero-cincin { animation: putar 60s linear infinite; }
+
+    /* 2. Muncul saat digulir. Kelas .anim dan .muncul dipasang oleh animasi.js */
+    .anim-siap .anim {
+        opacity: 0;
+        translate: 0 2.5rem;
+        transition: opacity .7s ease-out, translate .9s cubic-bezier(.2, .7, .2, 1);
+        transition-delay: var(--tunda, 0ms);
+    }
+    .anim-siap .anim.muncul { opacity: 1; translate: 0 0; }
+
+    /* Galeri masuk dari samping */
+    .anim-siap .galeri .anim { translate: 3rem 0; }
+    .anim-siap .galeri .anim.muncul { translate: 0 0; }
+
+    /* Stok tinggal 3 atau kurang: berdenyut pelan supaya cepat terlihat */
+    .stok-menipis { display: inline-block; animation: denyut 1.4s ease-in-out infinite; }
+
+    /* Pita teks berjalan di homepage. Berhenti saat disentuh kursor. */
+    .pita-isi { animation: jalan 32s linear infinite; }
+    .pita:hover .pita-isi { animation-play-state: paused; }
+
+    /* Perpindahan halaman memudar halus. Dinyalakan di <head> layouts/app.blade.php. */
+    ::view-transition-old(root) { animation: .22s ease-in both pudar; }
+    ::view-transition-new(root) { animation: .38s ease-out both muncul-halaman; }
+
+    /* 3. Mangkuk ikut berputar pelan saat digulir, seperti makanan melayang di referensi Wix */
+    img[src*='/hero/mangkuk'] { will-change: rotate, translate; }
+}
+
+/* Berlaku juga tanpa animasi */
+.stok-menipis { font-weight: 700; }
+.pita { overflow: hidden; }
+
+@keyframes denyut {
+    50% { scale: 1.1; opacity: .65; }
+}
+
+@keyframes jalan {
+    to { translate: -50% 0; }
+}
+
+@keyframes pudar {
+    to { opacity: 0; }
+}
+
+@keyframes muncul-halaman {
+    from { opacity: 0; translate: 0 1rem; }
+}
+
+@keyframes masuk-makanan {
+    from { opacity: 0; scale: .7; }
+}
+
+@keyframes melayang {
+    from { transform: translateY(-.6rem) rotate(-2deg); }
+    to { transform: translateY(.8rem) rotate(2.5deg); }
+}
+
+@keyframes hanyut {
+    to { transform: translate(3rem, 2rem) scale(1.1); }
+}
+
+@keyframes putar {
+    to { rotate: 360deg; }
+}
+
+@keyframes naik {
+    from { opacity: 0; translate: 0 3rem; }
+}
+
+@keyframes masuk-foto {
+    from { opacity: 0; scale: .96; }
+}
+
+@keyframes tempel {
+    from { opacity: 0; transform: rotate(-16deg) scale(.6); }
+}

@@ -46,7 +46,7 @@
             @endif
 
             <dl class="mt-8 grid grid-cols-2 border-y border-navy py-5">
-                <div><dt class="text-base">Sisa stok</dt><dd class="text-2xl font-bold">{{ $makanan->stok > 0 ? $makanan->stok : 'Habis' }}</dd></div>
+                <div><dt class="text-base">Sisa stok</dt><dd @class(['text-2xl font-bold', 'stok-menipis' => $makanan->stok > 0 && $makanan->stok <= 3])>{{ $makanan->stok > 0 ? $makanan->stok : 'Habis' }}</dd></div>
                 <div><dt class="text-base">Ambil sebelum</dt><dd class="text-2xl font-bold">{{ str_replace(':', '.', substr($makanan->batas_jam_ambil, 0, 5)) }}</dd></div>
             </dl>
 
