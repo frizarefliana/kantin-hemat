@@ -5,6 +5,8 @@
     @if (auth()->user()->role === 'penjual')
         <a href="{{ route('dasbor') }}" class="hover:underline">Dasbor</a>
         <a href="{{ route('pesanan-masuk.index') }}" class="hover:underline">Pesanan masuk</a>
+    @elseif (auth()->user()->role === 'admin')
+        <a href="{{ route('mitra.index') }}" class="hover:underline">Mitra toko</a>
     @else
         <a href="{{ route('pesanan.index') }}" class="hover:underline">Pesanan saya</a>
         <a href="{{ route('akun') }}" class="hover:underline">Akun</a>

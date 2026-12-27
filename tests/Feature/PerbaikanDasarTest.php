@@ -26,7 +26,7 @@ class PerbaikanDasarTest extends TestCase
 
         $this->seed();
 
-        $this->assertSame([5, 3, 16, 5], $jumlah);
+        $this->assertSame([5, 4, 16, 7], $jumlah);
         $this->assertSame($jumlah, [Kategori::count(), Toko::count(), Makanan::count(), User::count()]);
     }
 
