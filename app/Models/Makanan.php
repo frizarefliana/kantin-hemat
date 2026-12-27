@@ -44,6 +44,17 @@ class Makanan extends Model
         return $this->belongsTo(Toko::class);
     }
 
+    // Benar bila jam sekarang sudah melewati batas pengambilan hari ini.
+    public function lewatBatasAmbil(): bool
+    {
+        return now()->format('H:i') > substr($this->batas_jam_ambil, 0, 5);
+    }
+
+    public function pesanans()
+    {
+        return $this->hasMany(Pesanan::class);
+    }
+
     public function kategori()
     {
         return $this->belongsTo(Kategori::class);

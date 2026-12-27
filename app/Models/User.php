@@ -19,6 +19,8 @@ class User extends Authenticatable
 
     public function toko() { return $this->hasOne(Toko::class); }
 
+    public function pesanans() { return $this->hasMany(Pesanan::class); }
+
     /**
      * Get the attributes that should be cast.
      *

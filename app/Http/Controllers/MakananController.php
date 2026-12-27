@@ -150,6 +150,10 @@ class MakananController extends Controller
     {
         $this->checkOwner($request, $makanan);
 
+        if ($makanan->pesanans()->aktif()->exists()) {
+            return back()->with('error', 'Makanan ini masih punya pesanan yang belum selesai.');
+        }
+
         $makanan->delete();
 
         return redirect()->route('makanan.saya')

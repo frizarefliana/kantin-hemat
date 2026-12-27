@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pesanan;
 use App\Models\Toko;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -69,7 +70,13 @@ class TokoController extends Controller
 
     public function destroy(Request $request)
     {
-        $request->user()->toko()->firstOrFail()->delete();
+        $toko = $request->user()->toko()->firstOrFail();
+
+        if (Pesanan::untukToko($toko)->aktif()->exists()) {
+            return back()->with('error', 'Toko masih punya pesanan yang belum selesai.');
+        }
+
+        $toko->delete();
 
         return redirect()->route('toko.saya')->with('ok', 'Toko dihapus.');
     }
