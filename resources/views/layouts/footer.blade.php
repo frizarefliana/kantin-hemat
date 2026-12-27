@@ -19,9 +19,10 @@
                 <a href="{{ route('toko.index') }}" class="hover:underline">Toko</a>
                 <a href="{{ route('home') }}#cara-pesan" class="hover:underline">Cara pesan</a>
             </nav>
-            <p class="font-script text-[17vw] leading-none sm:text-[15vw] tracking-normal lg:text-[8.6vw]" aria-hidden="true">KantinHemat.</p>
+            <p class="font-script text-[12.5vw] leading-none tracking-normal sm:text-[11.5vw] lg:text-[6.6vw]" aria-hidden="true">KantinHemat.</p>
         </div>
     </div>
 
-    <p class="bg-rose px-5 py-2.5 text-base sm:px-16">&copy; {{ now()->year }} KantinHemat. Proyek mahasiswa, dibuat untuk tugas kuliah.</p>
+    <p class="bg-rose px-5 py-2.5 text-base sm:px-16">&copy; {{ now()->year }} KantinHemat. Proyek mahasiswa, dibuat untuk tugas kuliah.
+        <span class="block sm:inline">Font: Arsenica Family by <a href="http://www.zetafonts.com/collection/6238" class="underline underline-offset-2">Zetafonts</a>.</span></p>
 </footer>
