@@ -8,7 +8,13 @@
 
     <title>@yield('title') | KantinHemat</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/animasi.css', 'resources/js/app.js', 'resources/js/animasi.js'])
+
+    {{-- Perpindahan halaman memudar halus (Chrome dan Edge). Harus langsung di sini supaya selalu terbaca. --}}
+    <style>
+        @view-transition { navigation: auto; }
+        @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+    </style>
 </head>
 
 <body class="flex min-h-screen flex-col overflow-x-clip">

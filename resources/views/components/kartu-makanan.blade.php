@@ -30,7 +30,7 @@
 
     <p class="mt-1 text-base">
         @if ($makanan->stok > 0)
-            <span class="inline-block">Sisa {{ $makanan->stok }},</span>
+            <span @class(['inline-block', 'stok-menipis' => $makanan->stok <= 3])>Sisa {{ $makanan->stok }},</span>
             <span class="inline-block">ambil sebelum {{ str_replace(':', '.', substr($makanan->batas_jam_ambil, 0, 5)) }}</span>
         @else
             <strong>Stok habis</strong>
