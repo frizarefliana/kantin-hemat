@@ -218,7 +218,6 @@
     /* Makanan jauh, buram dan paling transparan */
     .hero-minuman { z-index: 1; width: 9rem; right: 22%; top: 6rem; opacity: .38; }
     /* Satu makanan di depan judul, menutup sedikit sudutnya */
-    .hero-kerang { z-index: 20; width: 7.5rem; left: calc(50% - 26rem); top: 9rem; rotate: -14deg; opacity: .97; }
 
     /* Bayangan lembut, dan color grading yang sama dengan foto lain */
     main .hero img.hero-makanan { filter: saturate(1.12) contrast(1.05) brightness(1.02) sepia(.06) drop-shadow(0 1.4rem 1.6rem rgb(5 0 60 / .45)); }
@@ -236,13 +235,12 @@
         .hero-piring { width: 20rem; opacity: .32; translate: -50% -50%; top: 46%; }
         .hero-sup { width: 10rem; left: -3.5rem; top: 4.5rem; opacity: .8; }
         .hero-salad { width: 10rem; right: -3rem; bottom: -1rem; }
-        .hero-kerang, .hero-minuman, .hero-cincin { display: none; }
+        .hero-minuman, .hero-cincin { display: none; }
     }
 
-    /* Tablet: kerang dipindah supaya tidak menutup deskripsi */
+    /* Tablet */
     @media (min-width: 640px) and (max-width: 1023px) {
         .hero-piring { translate: -50% -48%; opacity: .5; }
-        .hero-kerang { left: 4%; top: 6.5rem; width: 6rem; }
         .hero-salad { width: 15rem; bottom: -2.5rem; }
     }
 }
