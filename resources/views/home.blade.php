@@ -20,7 +20,6 @@
     <img src="{{ asset('images/hero/melayang-sup.webp') }}" alt="" width="720" height="720" class="hero-makanan hero-sup">
     <img src="{{ asset('images/hero/melayang-salad.webp') }}" alt="" width="640" height="640" class="hero-makanan hero-salad">
     <img src="{{ asset('images/hero/melayang-piring.webp') }}" alt="" width="900" height="900" class="hero-makanan hero-piring">
-    <img src="{{ asset('images/hero/melayang-kerang.webp') }}" alt="" width="440" height="599" class="hero-makanan hero-kerang">
 
     <div class="relative z-10 mx-auto max-w-6xl text-center">
         <p class="hero-sapa">Makanan layak, harga diskon</p>
